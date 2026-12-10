@@ -23,7 +23,8 @@
 │       ├── charts.js             # ヒストグラム描画
 │       └── main.js               # UI とイベント
 ├── tools/
-│   └── verify_joincount.py       # 理論式の完全列挙検証（純 Python）
+│   ├── verify_joincount.py       # 理論式の完全列挙検証（純 Python）
+│   └── md_math_qiita.py          # 数式を Qiita 記法へ変換
 └── tests/
     ├── test_core.js              # 計算コアの検証（Node）
     ├── dom_stub.js               # 最小 DOM スタブ
@@ -59,6 +60,23 @@ python3 -m http.server 8000 --directory app
 - 空セル（消しゴム）は解析から除外（穴あき領域に対応）
 - ボタン・見出しにマウスを乗せると**解説がポップアップ表示**（キーボードフォーカスにも対応）
 
+## 文書の数式記法
+
+レポート等の数式は **Qiita 互換の記法**で書いています。
+
+- インライン：`` $`x^2`$ ``
+- ブロック：```` ```math ```` フェンス（中に LaTeX）
+
+`$$ ... $$` 形式から一括変換するスクリプトを同梱しています（コードブロックは変更しません）。
+
+```bash
+python3 tools/md_math_qiita.py README.md SPECIFICATION.md reports/*.md docs/*.md
+python3 tools/md_math_qiita.py --check README.md   # 変換漏れの検査のみ
+```
+
+> 注意：GitHub は `` ```math `` フェンスをコードブロックとして表示します（数式になりません）。
+> GitHub 用に `$...$` / `$$...$$` へ戻したい場合は、変換前の版を `git show` で取り出してください。
+
 ## 検証
 
 ```bash
@@ -79,31 +97,31 @@ node tests/ui_test.js               # DOM スタブ上で UI を実行して検�
 
 詳細は `reports/detailed_report.md` を参照。要点のみ:
 
-グラフの不変量（$L$＝エッジ数、$k_i$＝次数）:
+グラフの不変量（$`L`$＝エッジ数、$`k_i`$＝次数）:
 
-$$
+```math
 A_1=\sum_i\binom{k_i}{2},\qquad A_2=\binom{L}{2}-A_1
-$$
+```
 
 統計量:
 
-$$
+```math
 J_{rr}=\tfrac12\sum_i\sum_j w_{ij}I_{ir}I_{jr},\qquad
 J_{rs}=\sum_i\sum_j w_{ij}I_{ir}I_{js}\ (r<s),\qquad
 L=\sum_r J_{rr}+\sum_{r<s}J_{rs}
-$$
+```
 
-分散の一般形（$\mu$＝1 エッジが条件を満たす確率、$p_\parallel,p_\perp$＝共有／独立なエッジ対の同時確率）:
+分散の一般形（$`\mu`$＝1 エッジが条件を満たす確率、$`p_\parallel,p_\perp`$＝共有／独立なエッジ対の同時確率）:
 
-$$
+```math
 \operatorname{Var}(J)=L(\mu-\mu^2)+2A_1(p_\parallel-\mu^2)+2A_2(p_\perp-\mu^2)
-$$
+```
 
 non-free（置換）モデルでは、**互いに素なエッジ対も独立ではない**点に注意
-（同色合計 $S$ の分散で $p_\perp\ne(\sum_r\pi_r^2)^2$）。
+（同色合計 $`S`$ の分散で $`p_\perp\ne(\sum_r\pi_r^2)^2`$）。
 
 ## 注意
 
-- 本アプリの $p$ 値は漸近正規近似およびモンテカルロによるもので、実務では
+- 本アプリの $`p`$ 値は漸近正規近似およびモンテカルロによるもので、実務では
   多重比較（色数が多い場合）や効果量の併記を推奨します。
 - 統計的有意は因果や機序の証明ではありません。
