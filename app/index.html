@@ -21,7 +21,7 @@
     </div>
   </div>
   <div class="header-actions">
-    <button class="btn ghost" id="btn-help">使い方</button>
+    <button class="btn ghost" id="btn-help" data-tip-key="help">使い方</button>
   </div>
 </header>
 
@@ -35,7 +35,7 @@
     </div>
 
     <div class="settings">
-      <label class="field">
+      <label class="field" data-tip-key="size">
         <span>サイズ</span>
         <select id="sel-size">
           <option value="6">6 × 6</option>
@@ -46,21 +46,21 @@
           <option value="20">20 × 20</option>
         </select>
       </label>
-      <label class="field">
+      <label class="field" data-tip-key="neigh">
         <span>隣接</span>
         <select id="sel-neigh">
           <option value="rook" selected>ルーク（4方向）</option>
           <option value="queen">クイーン（8方向）</option>
         </select>
       </label>
-      <label class="field">
+      <label class="field" data-tip-key="boundary">
         <span>境界</span>
         <select id="sel-boundary">
           <option value="fixed" selected>固定（端で減る）</option>
           <option value="torus">トーラス（周期）</option>
         </select>
       </label>
-      <label class="field">
+      <label class="field" data-tip-key="mode">
         <span>モード</span>
         <select id="sel-mode">
           <option value="binary" selected>2色（白黒）</option>
@@ -74,19 +74,19 @@
     </div>
 
     <div class="tool-row" role="toolbar" aria-label="描画ツール">
-      <button class="tool active" data-tool="paint" title="ペン（ドラッグで連続塗り）">
+      <button class="tool active" data-tool="paint" data-tip-key="tool-paint">
         <svg viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11L3 21z"/><path d="M16 4l2.5-2.5L21 4l-2.5 2.5"/></svg>
         ペン
       </button>
-      <button class="tool" data-tool="bucket" title="同じ色の連結領域を塗りつぶす">
+      <button class="tool" data-tool="bucket" data-tip-key="tool-bucket">
         <svg viewBox="0 0 24 24"><path d="M5 12l7-7 7 7-7 7-7-7z"/><path d="M19 15c0 1.7 1 2.5 1 3.5a1.5 1.5 0 01-3 0c0-1 1-1.8 1-3.5z"/></svg>
         バケツ
       </button>
-      <button class="tool" data-tool="pick" title="クリックしたセルの色を選択">
+      <button class="tool" data-tool="pick" data-tip-key="tool-pick">
         <svg viewBox="0 0 24 24"><path d="M4 20l1-4 12-12 3 3-12 12-4 1z"/></svg>
         スポイト
       </button>
-      <button class="tool" data-tool="erase" title="セルを空にする（解析から除外）">
+      <button class="tool" data-tool="erase" data-tip-key="tool-erase">
         <svg viewBox="0 0 24 24"><path d="M4 16l8-8 6 6-6 6H8l-4-4z"/><path d="M14 22h7"/></svg>
         消しゴム
       </button>
@@ -98,17 +98,17 @@
         <h3>パレット</h3>
         <span class="muted" id="palette-count">2 / 20 色</span>
       </div>
-      <div class="palette" id="palette"></div>
+      <div class="palette" id="palette" data-tip-key="palette"></div>
       <div class="row gap">
-        <button class="btn small" id="btn-add-color">＋ 色を追加</button>
-        <button class="btn small" id="btn-remove-color">－ 選択色を削除</button>
-        <button class="btn small" id="btn-fill-20">20色にする</button>
+        <button class="btn small" id="btn-add-color" data-tip-key="add-color">＋ 色を追加</button>
+        <button class="btn small" id="btn-remove-color" data-tip-key="remove-color">－ 選択色を削除</button>
+        <button class="btn small" id="btn-fill-20" data-tip-key="fill-20">20色にする</button>
       </div>
     </div>
 
     <div class="block">
       <div class="block-head"><h3>プリセット</h3></div>
-      <div class="preset-grid" id="presets"></div>
+      <div class="preset-grid" id="presets" data-tip-key="presets"></div>
     </div>
   </section>
 
@@ -118,8 +118,8 @@
     <div class="panel-head">
       <h2>解析結果</h2>
       <div class="seg" id="seg-sampling" role="group" aria-label="サンプリングモデル">
-        <button data-sampling="nonfree" class="active">置換（non-free）</button>
-        <button data-sampling="free">自由（free）</button>
+        <button data-sampling="nonfree" class="active" data-tip-key="sampling-nonfree">置換（non-free）</button>
+        <button data-sampling="free" data-tip-key="sampling-free">自由（free）</button>
       </div>
     </div>
 
@@ -142,9 +142,9 @@
         <table class="stats-table" id="color-table">
           <thead>
             <tr>
-              <th>色</th><th class="num">セル</th><th class="num">観測</th>
-              <th class="num">期待</th><th class="num">分散</th><th class="num">Z</th>
-              <th class="num">p</th><th class="num">観測/期待</th>
+              <th data-tip-key="th-color">色</th><th class="num" data-tip-key="th-color">セル</th><th class="num" data-tip-key="th-obs">観測</th>
+              <th class="num" data-tip-key="th-exp">期待</th><th class="num" data-tip-key="th-var">分散</th><th class="num" data-tip-key="th-z">Z</th>
+              <th class="num" data-tip-key="th-p">p</th><th class="num" data-tip-key="th-ratio">観測/期待</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -157,11 +157,11 @@
       <div class="block-head">
         <h3>ジョイン行列</h3>
         <div class="seg small" id="seg-matrix">
-          <button data-matrix="count" class="active">件数</button>
-          <button data-matrix="z">Z スコア</button>
+          <button data-matrix="count" class="active" data-tip-key="matrix-count">件数</button>
+          <button data-matrix="z" data-tip-key="matrix-z">Z スコア</button>
         </div>
       </div>
-      <div class="matrix-wrap" id="matrix-wrap"></div>
+      <div class="matrix-wrap" id="matrix-wrap" data-tip-key="matrix"></div>
       <p class="note">
         対角＝同じ色どうし、非対角＝異なる色どうしの隣接数。
         セルをクリックすると、そのペアの境界を盤面でハイライトします。
@@ -174,11 +174,11 @@
         <span class="muted">色の構成比を固定して並べ替え</span>
       </div>
       <div class="mc-controls">
-        <label class="field">
+        <label class="field" data-tip-key="mc-stat">
           <span>統計量</span>
           <select id="sel-mc-stat"></select>
         </label>
-        <label class="field">
+        <label class="field" data-tip-key="mc-reps">
           <span>反復回数</span>
           <select id="sel-mc-reps">
             <option value="199">199</option>
@@ -187,7 +187,7 @@
             <option value="1999">1,999</option>
           </select>
         </label>
-        <button class="btn primary" id="btn-mc">シミュレーション実行</button>
+        <button class="btn primary" id="btn-mc" data-tip-key="mc-run">シミュレーション実行</button>
       </div>
       <div class="mc-result" id="mc-result">
         <div class="empty-state">「シミュレーション実行」を押すと、帰無分布と観測値の位置を表示します。</div>
@@ -197,10 +197,10 @@
     <div class="block">
       <div class="block-head"><h3>表示</h3></div>
       <div class="toggle-row">
-        <label class="check">
+        <label class="check" data-tip-key="chk-same">
           <input type="checkbox" id="chk-same"> 同色の境界をハイライト
         </label>
-        <label class="check">
+        <label class="check" data-tip-key="chk-cross">
           <input type="checkbox" id="chk-cross"> 異色の境界をハイライト
         </label>
       </div>
@@ -226,6 +226,9 @@
     <button class="btn ghost small" id="btn-help-close">閉じる</button>
   </div>
   <div class="dialog-body">
+    <p style="margin-bottom:10px">
+      ボタンや見出しにマウスを乗せると、その機能の解説が表示されます（キーボードの Tab でも表示）。
+    </p>
     <h3>1. 塗ってみる</h3>
     <p>パレットで色を選び、盤面をクリック／ドラッグして塗ります。ペン・バケツ・スポイト・消しゴムが使えます。
        「プリセット」でクラスタ／チェッカー／ランダムを一発で再現できます。</p>
@@ -251,8 +254,11 @@
   </div>
 </dialog>
 
+<div id="jc-tip" class="jc-tip" role="tooltip"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="src/tips.js" defer></script>
+<script src="src/tooltip.js" defer></script>
 <script src="src/palette.js" defer></script>
 <script src="src/weights.js" defer></script>
 <script src="src/joincount.js" defer></script>

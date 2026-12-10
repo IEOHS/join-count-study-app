@@ -57,6 +57,10 @@ class El {
     this._listeners = Object.create(null);
     this.width = 0;
     this.height = 0;
+    this.offsetWidth = 0;
+    this.offsetHeight = 0;
+    this.isConnected = true;
+    this._attrs = Object.create(null);
     this.clientWidth = 900;
     this.clientHeight = 600;
     this._rect = { left: 0, top: 0, width: 400, height: 400 };
@@ -94,7 +98,16 @@ class El {
     }
     return null;
   }
-  appendChild(c) { this.children.push(c); c.parentElement = this; return c; }
+  appendChild(c) {
+    this.children.push(c);
+    c.parentElement = this;
+    if (c.id && !REG.has(c.id)) REG.set(c.id, c);
+    return c;
+  }
+  getAttribute(n) { return this._attrs[n] === undefined ? null : this._attrs[n]; }
+  setAttribute(n, v) { this._attrs[n] = String(v); }
+  removeAttribute(n) { delete this._attrs[n]; }
+  contains(el) { return el === this; }
   querySelector(sel) { return query(sel, this); }
   querySelectorAll(sel) { return queryAll(sel, this); }
   getBoundingClientRect() { return this._rect; }
@@ -169,16 +182,31 @@ function queryAll(sel) {
 /* ---------------- 初期セットアップ ---------------- */
 
 function setup() {
+  const docListeners = Object.create(null);
   const doc = {
     querySelector: query,
     querySelectorAll: queryAll,
+    getElementById: (id) => (REG.has(id) ? REG.get(id) : null),
     body: new El('body', '__body'),
-    createElement: (t) => new El(t)
+    documentElement: { clientWidth: 1024, clientHeight: 768 },
+    createElement: (t) => new El(t),
+    addEventListener(type, fn) {
+      (docListeners[type] || (docListeners[type] = [])).push(fn);
+    },
+    removeEventListener(type, fn) {
+      const l = docListeners[type] || [];
+      const i = l.indexOf(fn);
+      if (i >= 0) l.splice(i, 1);
+    },
+    dispatch(type, ev) {
+      (docListeners[type] || []).forEach((fn) => fn(ev));
+    }
   };
 
   global.document = doc;
   global.window = {
     devicePixelRatio: 1,
+    innerWidth: 1024,
     innerHeight: 900,
     addEventListener() {},
     requestAnimationFrame(fn) { fn(); return 1; }
@@ -255,4 +283,4 @@ function setup() {
   return doc;
 }
 
-module.exports = { setup, byId, El, REG, CLASSES, addClass };
+module.exports = { setup, byId, El, REG, CLASSES, addClass, docListeners: () => global.document };

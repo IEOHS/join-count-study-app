@@ -158,6 +158,9 @@
     renderMatrix(an);
     renderMcOptions(an);
     renderMcResult();
+
+    // 再描画でホバー対象が消えた場合はツールチップを隠す
+    if (typeof JCTooltip !== 'undefined') JCTooltip.refresh();
   }
 
   function renderPalette(an) {
@@ -169,8 +172,11 @@
     for (let i = 0; i < vis; i++) {
       const p = state.palette[i];
       const active = i === state.selected ? ' active' : '';
+      const cnt = counts[i] || 0;
+      const share = an && an.n ? Math.round(100 * cnt / an.n) : 0;
       html += '<button class="swatch' + active + '" data-index="' + i + '" ' +
-        'title="' + esc(p.name) + '（ダブルクリックで名前変更）">' +
+        'data-tip="' + esc(p.name) + '" ' +
+        'data-tip-body="セル数 ' + cnt + '（' + share + '%）|ダブルクリックで名前を変更">' +
         '<span class="dot" style="background:' + p.hex + '"></span>' +
         '<span class="nm">' + esc(p.name) + '</span>' +
         '<span class="ct">' + (counts[i] || 0) + '</span>' +
@@ -227,27 +233,27 @@
 
     const cards = [
       {
-        k: 'セル数', v: String(an.n),
+        tip: 'card-cells', k: 'セル数', v: String(an.n),
         s: '/ ' + total + ' マス' + (an.n < total ? '（空 ' + (total - an.n) + '）' : '')
       },
       {
-        k: 'ジョイン L', v: String(an.g.L),
+        tip: 'card-L', k: 'ジョイン L', v: String(an.g.L),
         s: (state.neigh === 'rook' ? 'ルーク' : 'クイーン') + '・' +
            (state.boundary === 'fixed' ? '固定' : 'トーラス')
       },
       {
-        k: '同色ジョイン', v: String(an.same),
+        tip: 'card-same', k: '同色ジョイン', v: String(an.same),
         s: '期待 ' + fmt(mom.mean, 1) + ' ・ 異色 ' + an.cross
       },
       {
-        k: 'Z スコア', v: t.degenerate ? '—' : fmtSigned(t.z),
+        tip: 'card-z', k: 'Z スコア', v: t.degenerate ? '—' : fmtSigned(t.z),
         s: t.degenerate ? '検定不能' : pText(t.p2),
         cls: t.degenerate ? '' : (t.z > 0 ? 'pos' : t.z < 0 ? 'neg' : '')
       }
     ];
 
     $('#cards').innerHTML = cards.map(c =>
-      '<div class="card ' + (c.cls || '') + '">' +
+      '<div class="card ' + (c.cls || '') + '" data-tip-key="' + c.tip + '">' +
       '<div class="k">' + c.k + '</div>' +
       '<div class="v">' + c.v + '</div>' +
       '<div class="s">' + c.s + '</div>' +
@@ -361,9 +367,10 @@
 
         html += '<td class="m' + (a === b ? ' diag' : ' offdiag') +
           (selPair ? ' sel-pair' : '') + '" data-r="' + pi + '" data-s="' + pj +
-          '" title="' + esc(state.palette[pi].name) + ' × ' +
-          esc(state.palette[pj].name) + '：観測 ' + obs +
-          ' / 期待 ' + fmt(mom.mean) + '" ' +
+          '" data-tip="' + esc(state.palette[pi].name) + ' × ' +
+          esc(state.palette[pj].name) + '" data-tip-body="観測 ' + obs +
+          '|期待 ' + fmt(mom.mean) + '|Z ' +
+          (t.degenerate ? '—（検定不能）' : fmtSigned(t.z) + '（' + pText(t.p2) + '）') + '" ' +
           'style="background:' + bg + ';color:' + color + '">' + text + '</td>';
       }
       html += '</tr>';
@@ -481,13 +488,14 @@
     const t = mom ? JCStats.zTest(res.obs, mom.mean, mom.variance) : null;
 
     el.innerHTML =
-      '<div class="mc-chart-wrap"><canvas id="mc-chart"></canvas></div>' +
+      '<div class="mc-chart-wrap" data-tip-key="mc-chart"><canvas id="mc-chart"></canvas></div>' +
       '<div class="mc-stats">' +
-        card('観測値', String(res.obs), esc(mc.label)) +
-        card('帰無平均', fmt(res.mean), '標準偏差 ' + fmt(res.sd)) +
-        card('経験 p（両側）', JCStats.fmtP(pv.p2), '上側 ' + JCStats.fmtP(pv.pgt), pv.p2 < 0.05 ? 'pos' : '') +
+        card('観測値', String(res.obs), esc(mc.label), '', 'mc-obs') +
+        card('帰無平均', fmt(res.mean), '標準偏差 ' + fmt(res.sd), '', 'mc-mean') +
+        card('経験 p（両側）', JCStats.fmtP(pv.p2), '上側 ' + JCStats.fmtP(pv.pgt),
+             pv.p2 < 0.05 ? 'pos' : '', 'mc-p') +
         card('正規近似 Z', t && !t.degenerate ? fmtSigned(t.z) : '—',
-             t && !t.degenerate ? pText(t.p2) : '—') +
+             t && !t.degenerate ? pText(t.p2) : '—', '', 'mc-z') +
       '</div>' +
       '<p class="mc-text">' +
         res.reps.toLocaleString() + ' 回の置換のうち、観測値以上は ' +
@@ -500,8 +508,9 @@
     if (canvas) JCCharts.drawHistogram(canvas, res, mom);
   }
 
-  function card(k, v, s, cls) {
-    return '<div class="card ' + (cls || '') + '">' +
+  function card(k, v, s, cls, tip) {
+    return '<div class="card ' + (cls || '') + '"' +
+      (tip ? ' data-tip-key="' + tip + '"' : '') + '>' +
       '<div class="k">' + esc(k) + '</div>' +
       '<div class="v">' + esc(v) + '</div>' +
       '<div class="s">' + esc(s) + '</div>' +
@@ -839,7 +848,7 @@
     /* --- プリセット --- */
     const pw = $('#presets');
     pw.innerHTML = PRESETS.map(p =>
-      '<button class="preset" data-preset="' + p.id + '">' +
+      '<button class="preset" data-preset="' + p.id + '" data-tip-key="preset-' + p.id + '">' +
       '<b>' + p.name + '</b><span>' + p.desc + '</span></button>'
     ).join('');
     pw.addEventListener('click', ev => {
@@ -973,6 +982,7 @@
   function init() {
     board = new Board($('#board'), onCell);
     bindEvents();
+    if (typeof JCTooltip !== 'undefined') JCTooltip.init();
 
     // 初期表示はクラスタ配置（左半分）
     state.mode = 'binary';

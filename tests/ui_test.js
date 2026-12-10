@@ -31,6 +31,8 @@ function loadScript(file, expose) {
   if (expose) src += '\n;globalThis.' + expose + ' = ' + expose + ';';
   (0, eval)(src);
 }
+loadScript('tips.js');
+loadScript('tooltip.js');
 loadScript('grid.js', 'Board');
 loadScript('charts.js');
 
@@ -256,6 +258,68 @@ byId('btn-help').dispatch('click', {});
 check(byId('help-dialog').open === true, 'ヘルプダイアログが開く');
 byId('btn-help-close').dispatch('click', {});
 check(byId('help-dialog').open === false, 'ヘルプダイアログが閉じる');
+
+/* ---------------- ツールチップ ---------------- */
+
+console.log('\n' + '='.repeat(70));
+console.log('9) ツールチップ（ホバー解説）');
+console.log('='.repeat(70));
+
+{
+  const tipEl = byId('jc-tip');
+  check(!!tipEl, 'ツールチップ用の要素が用意された');
+
+  // data-tip-key（辞書参照）
+  const label = new (require('./dom_stub.js').El)('label');
+  label.dataset.tipKey = 'size';
+  const c1 = JCTooltip.contentOf(label);
+  check(c1 && c1.title === '盤面サイズ', `辞書キーから見出しを解決: "${c1 && c1.title}"`);
+  check(c1 && c1.lines.length === 2, `本文が2行: ${c1 && c1.lines.length}`);
+
+  JCTooltip.show(label);
+  check(byId('jc-tip').classList.contains('show'), 'show() で表示状態になる');
+  check(byId('jc-tip').dataset.pos === 'bottom' || byId('jc-tip').dataset.pos === 'top',
+    `位置が決まる（pos=${byId('jc-tip').dataset.pos}）`);
+  JCTooltip.hide();
+  check(!byId('jc-tip').classList.contains('show'), 'hide() で非表示になる');
+
+  // data-tip / data-tip-body（直接指定）
+  const dyn = new (require('./dom_stub.js').El)('td');
+  dyn.dataset.tip = '黒 × 白';
+  dyn.dataset.tipBody = '観測 12|期待 8.4|Z +1.2';
+  const c2 = JCTooltip.contentOf(dyn);
+  check(c2.title === '黒 × 白' && c2.lines.length === 3,
+    `動的な解説文を「|」で分割: ${c2.lines.length} 行`);
+
+  // title 属性からのフォールバック
+  const legacy = new (require('./dom_stub.js').El)('span');
+  legacy.setAttribute('title', '古い形式');
+  const c3 = JCTooltip.contentOf(legacy);
+  check(c3 && c3.title === '古い形式', 'title 属性からも読み取れる');
+
+  // index.html のキー網羅性
+  const html = fs.readFileSync(path.join(APP, 'index.html'), 'utf8');
+  const keys = Array.from(html.matchAll(/data-tip-key="([^"]+)"/g)).map(m => m[1]);
+  const missing = keys.filter(k => !JCTips.DATA[k]);
+  check(missing.length === 0,
+    `HTML のツールチップキー ${keys.length} 件がすべて辞書に存在`,
+    missing.join(', '));
+
+  // プリセットのキー
+  const presetKeys = ['cluster', 'checker', 'random', 'stripe', 'landuse',
+    'multiCluster', 'multiChecker', 'multiRandom'].map(k => 'preset-' + k);
+  const missP = presetKeys.filter(k => !JCTips.DATA[k]);
+  check(missP.length === 0, 'プリセット8種すべてに解説がある', missP.join(', '));
+
+  // 描画後の動的要素に data-tip が付いているか
+  applyPreset('cluster');
+  const swatchHtml = byId('palette').innerHTML;
+  check(/data-tip="黒"/.test(swatchHtml), 'スウォッチに解説が付与される');
+  const matrixHtml = byId('matrix-wrap').innerHTML;
+  check(/data-tip="黒 × 白"/.test(matrixHtml), '行列セルに解説が付与される');
+  const cardsHtml2 = byId('cards').innerHTML;
+  check(/data-tip-key="card-z"/.test(cardsHtml2), 'サマリーカードに解説が付与される');
+}
 
 console.log('\n' + '='.repeat(70));
 console.log(failures === 0 ? '結果: すべて PASS' : `結果: ${failures} 件 FAIL`);
