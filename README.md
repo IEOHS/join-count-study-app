@@ -9,6 +9,8 @@
 ├── reports/
 │   ├── detailed_report.md        # 詳細技術レポート（数理・導出・実装）
 │   └── beginner_guide.md         # 初心者向け解説
+├── docs/
+│   └── app_manual.md             # アプリの操作説明書（画面・操作・読み方・FAQ）
 ├── app/                          # インタラクティブ学習アプリ（依存なし・オフライン動作）
 │   ├── index.html
 │   ├── assets/styles.css
@@ -40,6 +42,10 @@ xdg-open app/index.html        # macOS: open app/index.html
 python3 -m http.server 8000 --directory app
 # → http://localhost:8000/
 ```
+
+> 画面の見方・全機能の使い方・用語・トラブルシューティングは
+> **[`docs/app_manual.md`](docs/app_manual.md)（操作説明書）** にまとめています。
+> アプリ上部の「使い方」ボタンからも簡易ヘルプを開けます。
 
 ### できること
 
