@@ -3,6 +3,7 @@
 #+author: sakanacode
 #+options: toc:nil num:nil ^:{}
 #+startup: showall
+# HTML 化: tools/org_to_html.sh を使う（pandoc 直なら --mathjax か --mathml を付ける）
 
 対象アプリ：=app/index.html= バージョン：1.0（2026-12） 関連資料：=reports/beginner_guide.md=（入門）、=reports/detailed_report.md=（理論）
 

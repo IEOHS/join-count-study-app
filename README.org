@@ -3,6 +3,7 @@
 #+author: sakanacode
 #+options: toc:nil num:nil ^:{}
 #+startup: showall
+# HTML 化: tools/org_to_html.sh を使う（pandoc 直なら --mathjax か --mathml を付ける）
 
 空間統計解析における *Join-Count 検定（ジョイン・カウント検定）* の 技術レポート・入門解説・インタラクティブな学習用 Web アプリをまとめたリポジトリです。
 
@@ -30,7 +31,8 @@
 │       └── main.js               # UI とイベント
 ├── tools/
 │   ├── verify_joincount.py       # 理論式の完全列挙検証（純 Python）
-│   └── convert_to_org.py         # Markdown -> Emacs org 変換ツール
+│   ├── convert_to_org.py         # Markdown -> Emacs org 変換ツール
+│   └── org_to_html.sh            # org -> HTML（数式オプション付き）
 └── tests/
     ├── test_core.js              # 計算コアの検証（Node）
     ├── dom_stub.js               # 最小 DOM スタブ
@@ -83,6 +85,25 @@ python3 -m http.server 8000 --directory app
 #+begin_src sh
 python3 tools/convert_to_org.py
 #+end_src
+
+** HTML に変換する（数式を正しく表示するために）
+:PROPERTIES:
+:CUSTOM_ID: html-に変換する数式を正しく表示するために
+:END:
+=.org= を HTML にするときは、*数式オプションを必ず指定*してください。 専用スクリプトを用意しています。
+
+#+begin_src sh
+tools/org_to_html.sh            # 既定: --mathjax（高品質・要ネット接続）
+tools/org_to_html.sh --mathml   # オフラインでも表示できる MathML で埋め込み
+tools/org_to_html.sh README.org -o out   # 個別ファイル・出力先指定
+#+end_src
+
+#+begin_quote
+*注意*：=pandoc README.org -o README.html= のようにオプションなしで変換すると、 =\frac= や =\binom= などを pandoc 内蔵の TeX パーサが解釈できず、 *生の TeX（=\[ ... \]=）がそのまま本文に表示されます*（=--mathjax= / =--mathml= / =--katex= を付ければ解決）。
+
+#+end_quote
+
+Emacs から変換する場合は =C-c C-e h o=（=org-html-export-to-html=）で、 MathJax を読み込んだ HTML が出力されます。
 
 * 検証
 :PROPERTIES:

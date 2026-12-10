@@ -3,6 +3,7 @@
 #+author: sakanacode
 #+options: toc:nil num:nil ^:{}
 #+startup: showall
+# HTML 化: tools/org_to_html.sh を使う（pandoc 直なら --mathjax か --mathml を付ける）
 
 #+begin_quote
 対象読者：統計学・GIS をはじめたばかりの方、数学の細かい話はあとでいいから「考え方」を掴みたい方 数式は最小限にしています。最後に Web アプリで実際に手を動かせます。

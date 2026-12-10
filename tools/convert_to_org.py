@@ -60,6 +60,8 @@ def polish_org(org_text, cfg):
     out.append("#+author: sakanacode")
     out.append("#+options: toc:nil num:nil ^:{}")
     out.append("#+startup: showall")
+    # 数式を含むため、HTML 化の際は --mathjax / --mathml が必要（Org コメント行）
+    out.append("# HTML 化: tools/org_to_html.sh を使う（pandoc 直なら --mathjax か --mathml を付ける）")
     out.append("")
 
     # 見出しレベルの調整用: 文書タイトルが * 見出しになっていればスキップ

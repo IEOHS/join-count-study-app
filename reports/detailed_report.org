@@ -3,6 +3,7 @@
 #+author: sakanacode
 #+options: toc:nil num:nil ^:{}
 #+startup: showall
+# HTML 化: tools/org_to_html.sh を使う（pandoc 直なら --mathjax か --mathml を付ける）
 
 #+begin_quote
 対象読者：空間統計を扱うデータサイエンティスト、GIS エンジニア、大学院生・研究者 本レポートの数式はすべて =tools/verify_joincount.py= により、小規模格子の*完全列挙*（free / non-free、2〜4 色、rook / queen、fixed / torus）で数値的に検証済みです（第 8 章）。

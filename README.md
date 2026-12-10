@@ -27,7 +27,8 @@
 │       └── main.js               # UI とイベント
 ├── tools/
 │   ├── verify_joincount.py       # 理論式の完全列挙検証（純 Python）
-│   └── convert_to_org.py         # Markdown -> Emacs org 変換ツール
+│   ├── convert_to_org.py         # Markdown -> Emacs org 変換ツール
+│   └── org_to_html.sh            # org -> HTML（数式オプション付き）
 └── tests/
     ├── test_core.js              # 計算コアの検証（Node）
     ├── dom_stub.js               # 最小 DOM スタブ
@@ -74,6 +75,24 @@ Markdown 形式に加えて **Emacs で快適に閲覧・折りたたみがで�
 ```bash
 python3 tools/convert_to_org.py
 ```
+
+### HTML に変換する（数式を正しく表示するために）
+
+`.org` を HTML にするときは、**数式オプションを必ず指定**してください。
+専用スクリプトを用意しています。
+
+```bash
+tools/org_to_html.sh            # 既定: --mathjax（高品質・要ネット接続）
+tools/org_to_html.sh --mathml   # オフラインでも表示できる MathML で埋め込み
+tools/org_to_html.sh README.org -o out   # 個別ファイル・出力先指定
+```
+
+> **注意**：`pandoc README.org -o README.html` のようにオプションなしで変換すると、
+> `\frac` や `\binom` などを pandoc 内蔵の TeX パーサが解釈できず、
+> **生の TeX（`\[ ... \]`）がそのまま本文に表示されます**（`--mathjax` / `--mathml` / `--katex` を付ければ解決）。
+
+Emacs から変換する場合は `C-c C-e h o`（`org-html-export-to-html`）で、
+MathJax を読み込んだ HTML が出力されます。
 
 ## 検証
 
