@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join-Count 検定 学習シミュレータ</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span>
+    </div>
+    <div class="brand-text">
+      <h1>Join-Count 検定 学習シミュレータ</h1>
+      <p>マスを塗って、空間の偏りをその場で検定する</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn ghost" id="btn-help">使い方</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ============================ 盤面 ============================ -->
+  <section class="panel board-panel">
+    <div class="panel-head">
+      <h2>盤面</h2>
+      <span class="chip" id="board-chip">8 × 8 ・ ルーク ・ 固定境界</span>
+    </div>
+
+    <div class="settings">
+      <label class="field">
+        <span>サイズ</span>
+        <select id="sel-size">
+          <option value="6">6 × 6</option>
+          <option value="8" selected>8 × 8</option>
+          <option value="10">10 × 10</option>
+          <option value="12">12 × 12</option>
+          <option value="16">16 × 16</option>
+          <option value="20">20 × 20</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>隣接</span>
+        <select id="sel-neigh">
+          <option value="rook" selected>ルーク（4方向）</option>
+          <option value="queen">クイーン（8方向）</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>境界</span>
+        <select id="sel-boundary">
+          <option value="fixed" selected>固定（端で減る）</option>
+          <option value="torus">トーラス（周期）</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>モード</span>
+        <select id="sel-mode">
+          <option value="binary" selected>2色（白黒）</option>
+          <option value="multi">多色（最大20色）</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="board" aria-label="塗り分け可能なグリッド"></canvas>
+    </div>
+
+    <div class="tool-row" role="toolbar" aria-label="描画ツール">
+      <button class="tool active" data-tool="paint" title="ペン（ドラッグで連続塗り）">
+        <svg viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11L3 21z"/><path d="M16 4l2.5-2.5L21 4l-2.5 2.5"/></svg>
+        ペン
+      </button>
+      <button class="tool" data-tool="bucket" title="同じ色の連結領域を塗りつぶす">
+        <svg viewBox="0 0 24 24"><path d="M5 12l7-7 7 7-7 7-7-7z"/><path d="M19 15c0 1.7 1 2.5 1 3.5a1.5 1.5 0 01-3 0c0-1 1-1.8 1-3.5z"/></svg>
+        バケツ
+      </button>
+      <button class="tool" data-tool="pick" title="クリックしたセルの色を選択">
+        <svg viewBox="0 0 24 24"><path d="M4 20l1-4 12-12 3 3-12 12-4 1z"/></svg>
+        スポイト
+      </button>
+      <button class="tool" data-tool="erase" title="セルを空にする（解析から除外）">
+        <svg viewBox="0 0 24 24"><path d="M4 16l8-8 6 6-6 6H8l-4-4z"/><path d="M14 22h7"/></svg>
+        消しゴム
+      </button>
+      <span class="tool-hint" id="tool-hint">クリックまたはドラッグで塗れます</span>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>パレット</h3>
+        <span class="muted" id="palette-count">2 / 20 色</span>
+      </div>
+      <div class="palette" id="palette"></div>
+      <div class="row gap">
+        <button class="btn small" id="btn-add-color">＋ 色を追加</button>
+        <button class="btn small" id="btn-remove-color">－ 選択色を削除</button>
+        <button class="btn small" id="btn-fill-20">20色にする</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h3>プリセット</h3></div>
+      <div class="preset-grid" id="presets"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 解析 ============================ -->
+  <section class="panel analysis-panel">
+
+    <div class="panel-head">
+      <h2>解析結果</h2>
+      <div class="seg" id="seg-sampling" role="group" aria-label="サンプリングモデル">
+        <button data-sampling="nonfree" class="active">置換（non-free）</button>
+        <button data-sampling="free">自由（free）</button>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict">
+      <div class="verdict-icon" id="verdict-icon">–</div>
+      <div class="verdict-body">
+        <strong id="verdict-title">—</strong>
+        <span id="verdict-sub">—</span>
+      </div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>色ごとの同色ジョイン</h3>
+        <span class="muted">J<sub>rr</sub>（同色の隣接ペア数）</span>
+      </div>
+      <div class="table-wrap">
+        <table class="stats-table" id="color-table">
+          <thead>
+            <tr>
+              <th>色</th><th class="num">セル</th><th class="num">観測</th>
+              <th class="num">期待</th><th class="num">分散</th><th class="num">Z</th>
+              <th class="num">p</th><th class="num">観測/期待</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" id="sampling-note"></p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>ジョイン行列</h3>
+        <div class="seg small" id="seg-matrix">
+          <button data-matrix="count" class="active">件数</button>
+          <button data-matrix="z">Z スコア</button>
+        </div>
+      </div>
+      <div class="matrix-wrap" id="matrix-wrap"></div>
+      <p class="note">
+        対角＝同じ色どうし、非対角＝異なる色どうしの隣接数。
+        セルをクリックすると、そのペアの境界を盤面でハイライトします。
+      </p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>モンテカルロ置換検定</h3>
+        <span class="muted">色の構成比を固定して並べ替え</span>
+      </div>
+      <div class="mc-controls">
+        <label class="field">
+          <span>統計量</span>
+          <select id="sel-mc-stat"></select>
+        </label>
+        <label class="field">
+          <span>反復回数</span>
+          <select id="sel-mc-reps">
+            <option value="199">199</option>
+            <option value="499">499</option>
+            <option value="999" selected>999</option>
+            <option value="1999">1,999</option>
+          </select>
+        </label>
+        <button class="btn primary" id="btn-mc">シミュレーション実行</button>
+      </div>
+      <div class="mc-result" id="mc-result">
+        <div class="empty-state">「シミュレーション実行」を押すと、帰無分布と観測値の位置を表示します。</div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h3>表示</h3></div>
+      <div class="toggle-row">
+        <label class="check">
+          <input type="checkbox" id="chk-same"> 同色の境界をハイライト
+        </label>
+        <label class="check">
+          <input type="checkbox" id="chk-cross"> 異色の境界をハイライト
+        </label>
+      </div>
+      <p class="note">
+        ハイライトは「数えているジョイン」そのものです。境界線の本数が
+        多いほど分散（チェッカー型）、少ないほど凝集（クラスタ型）です。
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>
+    理論式（free / non-free、2〜20色、rook / queen、fixed / torus、穴あき領域対応）は
+    全列挙による数値検証済みです（<code>tools/verify_joincount.py</code>,
+    <code>tests/test_core.js</code>）。
+  </p>
+</footer>
+
+<dialog id="help-dialog">
+  <div class="dialog-head">
+    <h2>使い方</h2>
+    <button class="btn ghost small" id="btn-help-close">閉じる</button>
+  </div>
+  <div class="dialog-body">
+    <h3>1. 塗ってみる</h3>
+    <p>パレットで色を選び、盤面をクリック／ドラッグして塗ります。ペン・バケツ・スポイト・消しゴムが使えます。
+       「プリセット」でクラスタ／チェッカー／ランダムを一発で再現できます。</p>
+    <h3>2. 数字を読む</h3>
+    <p>右側に、同色ジョインの観測値・期待値・分散・<strong>Z スコア</strong>・<strong>p 値</strong>が出ます。
+       Z が大きく正なら「固まっている（正の空間自己相関）」、大きく負なら「散らばっている（負の空間自己相関）」です。</p>
+    <h3>3. シミュレーションで確かめる</h3>
+    <p>「シミュレーション実行」で、色の構成比を保ったままラベルを並べ替えた帰無分布を描きます。
+       観測値（赤線）が分布の裾にあれば「偶然では起きにくい」と判断できます。</p>
+    <h3>4. 条件を変えてみる</h3>
+    <p>隣接（ルーク／クイーン）、境界（固定／トーラス）、サンプリングモデル（置換／自由）を変えると
+       結果がどう変わるか観察してください。統計的有意は条件に依存します。</p>
+    <h3>記号</h3>
+    <ul>
+      <li><strong>L</strong>：ジョイン総数（隣接ペアの総数）</li>
+      <li><strong>J<sub>rr</sub></strong>：同色ジョイン、<strong>J<sub>rs</sub></strong>：異色ジョイン</li>
+      <li><strong>Z</strong>：(観測 − 期待) / 標準偏差</li>
+      <li><strong>p</strong>：帰無仮説（空間的ランダム）の下で、観測以上に極端な値が出る確率</li>
+    </ul>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="src/palette.js" defer></script>
+<script src="src/weights.js" defer></script>
+<script src="src/joincount.js" defer></script>
+<script src="src/mc.js" defer></script>
+<script src="src/grid.js" defer></script>
+<script src="src/charts.js" defer></script>
+<script src="src/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+# Join-Count 検定 学習プロジェクト
+
+空間統計解析における **Join-Count 検定（ジョイン・カウント検定）** の
+技術レポート・入門解説・インタラクティブな学習用 Web アプリをまとめたリポジトリです。
+
+```
+.
+├── SPECIFICATION.md              # プロジェクト仕様書
+├── reports/
+│   ├── detailed_report.md        # 詳細技術レポート（数理・導出・実装）
+│   └── beginner_guide.md         # 初心者向け解説
+├── app/                          # インタラクティブ学習アプリ（依存なし・オフライン動作）
+│   ├── index.html
+│   ├── assets/styles.css
+│   └── src/
+│       ├── palette.js            # 20色パレット
+│       ├── weights.js            # 隣接グラフ（rook/queen, fixed/torus）
+│       ├── joincount.js          # 統計量・理論モーメント・検定
+│       ├── mc.js                 # モンテカルロ置換検定
+│       ├── grid.js               # 盤面描画・ポインタ操作
+│       ├── charts.js             # ヒストグラム描画
+│       └── main.js               # UI とイベント
+├── tools/
+│   └── verify_joincount.py       # 理論式の完全列挙検証（純 Python）
+└── tests/
+    ├── test_core.js              # 計算コアの検証（Node）
+    ├── dom_stub.js               # 最小 DOM スタブ
+    └── ui_test.js                # UI ロジックの検証（Node）
+```
+
+## アプリの起動
+
+ビルド不要・外部依存なしです。
+
+```bash
+# そのまま開く
+xdg-open app/index.html        # macOS: open app/index.html
+
+# もしくはローカルサーバ経由
+python3 -m http.server 8000 --directory app
+# → http://localhost:8000/
+```
+
+### できること
+
+- **最大 20 色**のカテゴリでセルを塗り分け（ペン / バケツ / スポイト / 消しゴム）
+- 盤面サイズ 6〜20、**ルーク / クイーン**隣接、**固定 / トーラス**境界
+- クラスタ・チェッカー・ランダム・縞・土地利用風・多色クラスタなどの**プリセット**
+- リアルタイムで **J_rr / J_rs / Z / p / 効果量** を表示
+- **ジョイン行列**（件数 / Z スコアのヒートマップ、ペアをクリックで境界をハイライト）
+- **モンテカルロ置換検定**（帰無分布ヒストグラム＋正規近似曲線＋観測値）
+- **free / non-free** サンプリングモデルの切替
+- 空セル（消しゴム）は解析から除外（穴あき領域に対応）
+
+## 検証
+
+```bash
+python3 tools/verify_joincount.py   # 理論式 vs 完全列挙（free/non-free, 2〜4色）
+node tests/test_core.js             # アプリの計算コア vs 完全列挙・ゴールデン値
+node tests/ui_test.js               # DOM スタブ上で UI を実行して検証
+```
+
+すべて PASS することを確認済みです。
+
+- `verify_joincount.py`：free 7 ケース + non-free 8 ケースを全配置列挙で照合（誤差 < 1e-11）、
+  大規模格子ではモンテカルロで近似照合。
+- `test_core.js`：JS 実装について同様の全列挙照合、8×8 の MC 照合、
+  6×6 のゴールデン値、穴あきグラフ、縮退ケース。
+- `ui_test.js`：初期化・プリセット・設定変更・多色・行列・MC・描画操作・ダイアログ。
+
+## 実装メモ（式と規約）
+
+詳細は `reports/detailed_report.md` を参照。要点のみ:
+
+グラフの不変量（$L$＝エッジ数、$k_i$＝次数）:
+
+$$
+A_1=\sum_i\binom{k_i}{2},\qquad A_2=\binom{L}{2}-A_1
+$$
+
+統計量:
+
+$$
+J_{rr}=\tfrac12\sum_i\sum_j w_{ij}I_{ir}I_{jr},\qquad
+J_{rs}=\sum_i\sum_j w_{ij}I_{ir}I_{js}\ (r<s),\qquad
+L=\sum_r J_{rr}+\sum_{r<s}J_{rs}
+$$
+
+分散の一般形（$\mu$＝1 エッジが条件を満たす確率、$p_\parallel,p_\perp$＝共有／独立なエッジ対の同時確率）:
+
+$$
+\operatorname{Var}(J)=L(\mu-\mu^2)+2A_1(p_\parallel-\mu^2)+2A_2(p_\perp-\mu^2)
+$$
+
+non-free（置換）モデルでは、**互いに素なエッジ対も独立ではない**点に注意
+（同色合計 $S$ の分散で $p_\perp\ne(\sum_r\pi_r^2)^2$）。
+
+## 注意
+
+- 本アプリの $p$ 値は漸近正規近似およびモンテカルロによるもので、実務では
+  多重比較（色数が多い場合）や効果量の併記を推奨します。
+- 統計的有意は因果や機序の証明ではありません。
