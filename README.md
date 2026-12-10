@@ -69,7 +69,8 @@ python3 -m http.server 8000 --directory app
 本リポジトリ内の主要ドキュメント（レポート 2 本、操作説明書、仕様書、README）は、
 Markdown 形式に加えて **Emacs で快適に閲覧・折りたたみができる Org-mode 形式（`.org`）** も同梱しています。
 
-- インライン数式 `\( ... \)` およびディスプレイ数式 `\[ ... \]` で記述されており、Emacs 上で `C-c C-x C-l`（org-latex-preview）を実行することでインライン数式プレビューが美しく機能します。
+- 数式は LaTeX の標準記法（インライン用・ディスプレイ用の各デリミタ）で記述しており、Emacs 上で `C-c C-x C-l`（org-latex-preview）を実行すると数式プレビューが機能します。
+- Org の強調記法は日本語と直接隣接すると認識されないため、変換時に **半角スペースを自動補正** しています（強調の記号がそのまま本文に出てしまうのを防ぐため）。
 - `tools/convert_to_org.py` により、Markdown からいつでも再生成・同期が可能です（pandoc 使用）。
 
 ```bash
@@ -89,7 +90,7 @@ tools/org_to_html.sh README.org -o out   # 個別ファイル・出力先指定
 
 > **注意**：`pandoc README.org -o README.html` のようにオプションなしで変換すると、
 > `\frac` や `\binom` などを pandoc 内蔵の TeX パーサが解釈できず、
-> **生の TeX（`\[ ... \]`）がそのまま本文に表示されます**（`--mathjax` / `--mathml` / `--katex` を付ければ解決）。
+> **数式が生の TeX のまま本文に表示されます**（`--mathjax` / `--mathml` / `--katex` を付ければ解決）。
 
 Emacs から変換する場合は `C-c C-e h o`（`org-html-export-to-html`）で、
 MathJax を読み込んだ HTML が出力されます。

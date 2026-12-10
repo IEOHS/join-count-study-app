@@ -63,15 +63,15 @@ python3 -m http.server 8000 --directory app
 :PROPERTIES:
 :CUSTOM_ID: できること
 :END:
-- *最大 20 色*のカテゴリでセルを塗り分け（ペン / バケツ / スポイト / 消しゴム）
-- 盤面サイズ 6〜20、*ルーク / クイーン*隣接、*固定 / トーラス*境界
-- クラスタ・チェッカー・ランダム・縞・土地利用風・多色クラスタなどの*プリセット*
+- *最大 20 色* のカテゴリでセルを塗り分け（ペン / バケツ / スポイト / 消しゴム）
+- 盤面サイズ 6〜20、 *ルーク / クイーン* 隣接、 *固定 / トーラス* 境界
+- クラスタ・チェッカー・ランダム・縞・土地利用風・多色クラスタなどの *プリセット*
 - リアルタイムで *J_rr / J_rs / Z / p / 効果量* を表示
-- *ジョイン行列*（件数 / Z スコアのヒートマップ、ペアをクリックで境界をハイライト）
-- *モンテカルロ置換検定*（帰無分布ヒストグラム＋正規近似曲線＋観測値）
+- *ジョイン行列* （件数 / Z スコアのヒートマップ、ペアをクリックで境界をハイライト）
+- *モンテカルロ置換検定* （帰無分布ヒストグラム＋正規近似曲線＋観測値）
 - *free / non-free* サンプリングモデルの切替
 - 空セル（消しゴム）は解析から除外（穴あき領域に対応）
-- ボタン・見出しにマウスを乗せると*解説がポップアップ表示*（キーボードフォーカスにも対応）
+- ボタン・見出しにマウスを乗せると *解説がポップアップ表示* （キーボードフォーカスにも対応）
 
 * Emacs Org-mode ファイルについて
 :PROPERTIES:
@@ -79,7 +79,8 @@ python3 -m http.server 8000 --directory app
 :END:
 本リポジトリ内の主要ドキュメント（レポート 2 本、操作説明書、仕様書、README）は、 Markdown 形式に加えて *Emacs で快適に閲覧・折りたたみができる Org-mode 形式（=.org=）* も同梱しています。
 
-- インライン数式 =\( ... \)= およびディスプレイ数式 =\[ ... \]= で記述されており、Emacs 上で =C-c C-x C-l=（org-latex-preview）を実行することでインライン数式プレビューが美しく機能します。
+- 数式は LaTeX の標準記法（インライン用・ディスプレイ用の各デリミタ）で記述しており、Emacs 上で =C-c C-x C-l= （org-latex-preview）を実行すると数式プレビューが機能します。
+- Org の強調記法は日本語と直接隣接すると認識されないため、変換時に *半角スペースを自動補正* しています（強調の記号がそのまま本文に出てしまうのを防ぐため）。
 - =tools/convert_to_org.py= により、Markdown からいつでも再生成・同期が可能です（pandoc 使用）。
 
 #+begin_src sh
@@ -90,7 +91,7 @@ python3 tools/convert_to_org.py
 :PROPERTIES:
 :CUSTOM_ID: html-に変換する数式を正しく表示するために
 :END:
-=.org= を HTML にするときは、*数式オプションを必ず指定*してください。 専用スクリプトを用意しています。
+=.org= を HTML にするときは、 *数式オプションを必ず指定* してください。 専用スクリプトを用意しています。
 
 #+begin_src sh
 tools/org_to_html.sh            # 既定: --mathjax（高品質・要ネット接続）
@@ -99,11 +100,11 @@ tools/org_to_html.sh README.org -o out   # 個別ファイル・出力先指定
 #+end_src
 
 #+begin_quote
-*注意*：=pandoc README.org -o README.html= のようにオプションなしで変換すると、 =\frac= や =\binom= などを pandoc 内蔵の TeX パーサが解釈できず、 *生の TeX（=\[ ... \]=）がそのまま本文に表示されます*（=--mathjax= / =--mathml= / =--katex= を付ければ解決）。
+*注意* ： =pandoc README.org -o README.html= のようにオプションなしで変換すると、 =\frac= や =\binom= などを pandoc 内蔵の TeX パーサが解釈できず、 *数式が生の TeX のまま本文に表示されます* （ =--mathjax= / =--mathml= / =--katex= を付ければ解決）。
 
 #+end_quote
 
-Emacs から変換する場合は =C-c C-e h o=（=org-html-export-to-html=）で、 MathJax を読み込んだ HTML が出力されます。
+Emacs から変換する場合は =C-c C-e h o= （ =org-html-export-to-html= ）で、 MathJax を読み込んだ HTML が出力されます。
 
 * 検証
 :PROPERTIES:
@@ -117,9 +118,9 @@ node tests/ui_test.js               # DOM スタブ上で UI を実行して検�
 
 すべて PASS することを確認済みです。
 
-- =verify_joincount.py=：free 7 ケース + non-free 8 ケースを全配置列挙で照合（誤差 < 1e-11）、 大規模格子ではモンテカルロで近似照合。
-- =test_core.js=：JS 実装について同様の全列挙照合、8×8 の MC 照合、 6×6 のゴールデン値、穴あきグラフ、縮退ケース。
-- =ui_test.js=：初期化・プリセット・設定変更・多色・行列・MC・描画操作・ダイアログ。
+- =verify_joincount.py= ：free 7 ケース + non-free 8 ケースを全配置列挙で照合（誤差 < 1e-11）、 大規模格子ではモンテカルロで近似照合。
+- =test_core.js= ：JS 実装について同様の全列挙照合、8×8 の MC 照合、 6×6 のゴールデン値、穴あきグラフ、縮退ケース。
+- =ui_test.js= ：初期化・プリセット・設定変更・多色・行列・MC・描画操作・ダイアログ。
 
 * 実装メモ（式と規約）
 :PROPERTIES:
@@ -147,7 +148,7 @@ L=\sum_r J_{rr}+\sum_{r<s}J_{rs}
 \operatorname{Var}(J)=L(\mu-\mu^2)+2A_1(p_\parallel-\mu^2)+2A_2(p_\perp-\mu^2)
 \]
 
-non-free（置換）モデルでは、*互いに素なエッジ対も独立ではない*点に注意 （同色合計 \(S\) の分散で \(p_\perp\ne(\sum_r\pi_r^2)^2\)）。
+non-free（置換）モデルでは、 *互いに素なエッジ対も独立ではない* 点に注意 （同色合計 \(S\) の分散で \(p_\perp\ne(\sum_r\pi_r^2)^2\)）。
 
 * 注意
 :PROPERTIES:

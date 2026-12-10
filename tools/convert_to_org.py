@@ -7,6 +7,8 @@ convert_to_org.py — Markdown ファイルを Emacs org-mode 形式 (.org) に�
   * Emacs org-mode 用の標準メタデータ (#+title, #+subtitle, #+options 等) を付与
   * 見出し階層を適切にシフト（文書タイトルを #+title に移動し、第1章を * 見出しに）
   * 数式: インライン \( ... \), ディスプレイ \[ ... \] で Emacs の LaTeX プレビュー (C-c C-x C-l) に完全対応
+  * 強調記法の境界を自動補正（日本語に隣接する *強調* / =code= が
+    Org で認識されない問題への対処。半角スペースを補う）
   * ソースコードブロック (#+begin_src) とテーブルの整形
 r"""
 import os
@@ -41,6 +43,108 @@ DOCS_CONFIG = {
         'dest': 'README.org',
     },
 }
+
+
+# ---------------------------------------------------------------------------
+# 強調記法の境界補正
+#
+# Org の強調（*bold* / =verbatim= / /italic/ / ~code~ / +strike+）は、
+# 開きマーカーの直前と閉じマーカーの直後が「空白か ASCII の約物」でないと
+# 認識されない。日本語が直接隣接すると、*強調* がそのまま本文に出てしまう。
+#
+#   *全ジョイン数*の   -> 認識されない（の が後続）
+#   （*強調*）         -> 認識されない（（ が先行）
+#
+# そこで、日本語・全角記号に隣接する場合だけ ASCII 空白を補う。
+# ---------------------------------------------------------------------------
+
+MARKERS = set('*=~/+')
+# Org が境界として認める文字
+PRE_OK = set(" \t-('\"{")
+POST_OK = set(" \t-.,:!?;'\")}[]\\")
+MATH_RE = re.compile(r'\\\(.*?\\\)|\\\[.*?\\\]')
+WIDE_RE = re.compile(r'[\u3000-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]')
+
+
+def _is_wide(ch):
+    return bool(WIDE_RE.match(ch))
+
+
+def _find_spans(s):
+    """強調スパン (開始idx, 終了idx, マーカー) を返す。入れ子は外側のみ拾う。"""
+    spans = []
+    i, n = 0, len(s)
+    while i < n:
+        c = s[i]
+        if c in MARKERS and i + 1 < n and not s[i + 1].isspace() and s[i + 1] != c:
+            j = i + 1
+            while j < n:
+                if s[j] == c and j > i + 1 and not s[j - 1].isspace() and s[j - 1] != c:
+                    spans.append((i, j, c))
+                    i = j + 1
+                    break
+                j += 1
+            else:
+                i += 1
+            continue
+        i += 1
+    return spans
+
+
+def fix_emphasis(text):
+    """日本語に隣接する強調マーカーの境界を空白で補正する。"""
+    if not text or not any(c in MARKERS for c in text):
+        return text
+
+    spans = _find_spans(text)
+    if not spans:
+        return text
+
+    out = []
+    last = 0
+    for (i, j, _c) in spans:
+        out.append(text[last:i])
+        if i > 0 and not (text[i - 1] in PRE_OK or text[i - 1].isspace()) and _is_wide(text[i - 1]):
+            out.append(' ')
+        out.append(text[i:j + 1])
+        if j + 1 < len(text) and not (text[j + 1] in POST_OK or text[j + 1].isspace()) and _is_wide(text[j + 1]):
+            out.append(' ')
+        last = j + 1
+    out.append(text[last:])
+    return ''.join(out)
+
+
+def fix_line(line):
+    """数式を一時マスクしつつ 1 行の強調境界を補正する。"""
+    if not line or line.lstrip().startswith(('#+', ':PROPERTIES', ':END')):
+        return line
+    # テーブルの区切り行は触らない
+    if re.fullmatch(r'[\s|+:-]+', line):
+        return line
+
+    # 全角スペースは Org の境界文字として扱われないので ASCII 空白に正規化する
+    line = line.replace('\u3000', ' ')
+
+    store = []
+
+    def stash(m):
+        store.append(m.group(0))
+        return '\x01'
+
+    masked = MATH_RE.sub(stash, line)
+    if not store:
+        return fix_emphasis(line)
+
+    fixed = fix_emphasis(masked)
+
+    # マスクを元の数式へ順に戻す
+    parts = fixed.split('\x01')
+    out = [parts[0]]
+    for idx, chunk in enumerate(parts[1:]):
+        if idx < len(store):
+            out.append(store[idx])
+        out.append(chunk)
+    return ''.join(out)
 
 
 def run_pandoc(src_path):
@@ -104,7 +208,7 @@ def polish_org(org_text, cfg):
         elif line.startswith('***** '):
             out.append('**** ' + line[6:])
         else:
-            out.append(line)
+            out.append(fix_line(line))
         i += 1
 
     result = '\n'.join(out)
