@@ -8,9 +8,12 @@
 ├── SPECIFICATION.md              # プロジェクト仕様書
 ├── reports/
 │   ├── detailed_report.md        # 詳細技術レポート（数理・導出・実装）
-│   └── beginner_guide.md         # 初心者向け解説
+│   ├── detailed_report.org       # Emacs org-mode 形式
+│   ├── beginner_guide.md         # 初心者向け解説
+│   └── beginner_guide.org        # Emacs org-mode 形式
 ├── docs/
-│   └── app_manual.md             # アプリの操作説明書（画面・操作・読み方・FAQ）
+│   ├── app_manual.md             # アプリの操作説明書（画面・操作・読み方・FAQ）
+│   └── app_manual.org            # Emacs org-mode 形式
 ├── app/                          # インタラクティブ学習アプリ（依存なし・オフライン動作）
 │   ├── index.html
 │   ├── assets/styles.css
@@ -23,7 +26,8 @@
 │       ├── charts.js             # ヒストグラム描画
 │       └── main.js               # UI とイベント
 ├── tools/
-│   └── verify_joincount.py       # 理論式の完全列挙検証（純 Python）
+│   ├── verify_joincount.py       # 理論式の完全列挙検証（純 Python）
+│   └── convert_to_org.py         # Markdown -> Emacs org 変換ツール
 └── tests/
     ├── test_core.js              # 計算コアの検証（Node）
     ├── dom_stub.js               # 最小 DOM スタブ
@@ -58,6 +62,18 @@ python3 -m http.server 8000 --directory app
 - **free / non-free** サンプリングモデルの切替
 - 空セル（消しゴム）は解析から除外（穴あき領域に対応）
 - ボタン・見出しにマウスを乗せると**解説がポップアップ表示**（キーボードフォーカスにも対応）
+
+## Emacs Org-mode ファイルについて
+
+本リポジトリ内の主要ドキュメント（レポート 2 本、操作説明書、仕様書、README）は、
+Markdown 形式に加えて **Emacs で快適に閲覧・折りたたみができる Org-mode 形式（`.org`）** も同梱しています。
+
+- インライン数式 `\( ... \)` およびディスプレイ数式 `\[ ... \]` で記述されており、Emacs 上で `C-c C-x C-l`（org-latex-preview）を実行することでインライン数式プレビューが美しく機能します。
+- `tools/convert_to_org.py` により、Markdown からいつでも再生成・同期が可能です（pandoc 使用）。
+
+```bash
+python3 tools/convert_to_org.py
+```
 
 ## 検証
 
