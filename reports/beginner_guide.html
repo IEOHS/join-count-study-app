@@ -1,0 +1,1216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-12-10 Thu 11:54 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>はじめての Join-Count 検定</title>
+<meta name="author" content="sakanacode" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">はじめての Join-Count 検定
+<br />
+<span class="subtitle">「地図の模様」から空間の偏りを読み解く</span>
+</h1>
+<blockquote>
+<p>
+対象読者：統計学・GIS をはじめたばかりの方、数学の細かい話はあとでいいから「考え方」を掴みたい方 数式は最小限にしています。最後に Web アプリで実際に手を動かせます。
+</p>
+</blockquote>
+
+<hr />
+<div id="outline-container-はじめにあなたは地図の模様を見たことがありますか" class="outline-2">
+<h2 id="はじめにあなたは地図の模様を見たことがありますか">はじめに：あなたは「地図の模様」を見たことがありますか？</h2>
+<div class="outline-text-2" id="text-はじめにあなたは地図の模様を見たことがありますか">
+<p>
+天気予報の雨雲レーダー、感染症の発生マップ、コンビニの店舗分布、SNS の投稿の多い地域、市議会選挙の得票分布&#x2026;&#x2026;。
+</p>
+
+<p>
+こうした地図を見たとき、私たちは無意識にこう考えています。
+</p>
+
+<blockquote>
+<p>
+「なんだか、固まってるな」 「なんだか、バラバラだな」
+</p>
+</blockquote>
+
+<p>
+<b>Join-Count 検定（ジョイン・カウント検定）</b> は、この「なんだか」を <b>数字で、しかも後ろめたさなく言えるようにする</b> ための統計手法です。
+</p>
+
+<p>
+この資料では、次の順番で進みます。
+</p>
+
+<ol class="org-ol">
+<li>地図の模様には 3 つの典型パターンがある</li>
+<li>「接合部（ジョイン）」を数えると偏りが測れる</li>
+<li>「偶然かもしれない」をどう否定するか</li>
+<li>色がたくさんあるときはどうするか</li>
+<li>実際の使いどころと落とし穴</li>
+</ol>
+
+<hr />
+</div>
+</div>
+<div id="outline-container-第-1-章-地図の模様には-3-つの典型パターンがある" class="outline-2">
+<h2 id="第-1-章-地図の模様には-3-つの典型パターンがある">第 1 章 地図の模様には 3 つの典型パターンがある</h2>
+<div class="outline-text-2" id="text-第-1-章-地図の模様には-3-つの典型パターンがある">
+<p>
+まず、\(4\times4\) のマスに白と黒を塗った 3 つの地図を見てください。
+</p>
+</div>
+<div id="outline-container-パターン-a固まっているクラスター" class="outline-3">
+<h3 id="パターン-a固まっているクラスター">パターン A：固まっている（クラスター）</h3>
+<div class="outline-text-3" id="text-パターン-a固まっているクラスター">
+<pre class="example" id="orge1e8dff">
+■■□□
+■■□□
+■■□□
+■■□□
+</pre>
+
+<p>
+左半分が黒、右半分が白。 <b>同じ色どうしがべったりくっついています。</b>
+</p>
+</div>
+</div>
+<div id="outline-container-パターン-b互い違いチェッカー模様" class="outline-3">
+<h3 id="パターン-b互い違いチェッカー模様">パターン B：互い違い（チェッカー模様）</h3>
+<div class="outline-text-3" id="text-パターン-b互い違いチェッカー模様">
+<pre class="example" id="org617ce79">
+■□■□
+□■□■
+■□■□
+□■□■
+</pre>
+
+<p>
+まるでチェス盤。 <b>同じ色がまったく隣り合っていません。</b>
+</p>
+</div>
+</div>
+<div id="outline-container-パターン-cランダム" class="outline-3">
+<h3 id="パターン-cランダム">パターン C：ランダム</h3>
+<div class="outline-text-3" id="text-パターン-cランダム">
+<pre class="example" id="org57f623d">
+■□□■
+□■■□
+■■□□
+■□■□
+</pre>
+
+<p>
+規則性がない。これが「 <b>偶然そうなった</b> 」状態です。
+</p>
+
+<p>
+空間統計では、この 3 つを次のように呼びます。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">パターン</th>
+<th scope="col" class="org-left">呼び名</th>
+<th scope="col" class="org-left">空間的自己相関</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">A：固まっている</td>
+<td class="org-left">クラスタ型</td>
+<td class="org-left"><b>正</b> の空間自己相関</td>
+</tr>
+
+<tr>
+<td class="org-left">B：互い違い</td>
+<td class="org-left">分散型（チェッカー型）</td>
+<td class="org-left"><b>負</b> の空間自己相関</td>
+</tr>
+
+<tr>
+<td class="org-left">C：ランダム</td>
+<td class="org-left">空間的ランダム</td>
+<td class="org-left">ゼロ</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote>
+<p>
+<b>ポイント</b> ：Join-Count 検定がやることは、地図が A なのか B なのか C なのかを、偶然の揺らぎを考慮して判定することです。
+</p>
+</blockquote>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-第-2-章-接合部を数える-たった-1-つのアイデア" class="outline-2">
+<h2 id="第-2-章-接合部を数える-たった-1-つのアイデア">第 2 章 「接合部」を数える &#x2014; たった 1 つのアイデア</h2>
+<div class="outline-text-2" id="text-第-2-章-接合部を数える-たった-1-つのアイデア">
+</div>
+<div id="outline-container-ジョイン隣り合うマスの組" class="outline-3">
+<h3 id="ジョイン隣り合うマスの組">2.1 ジョイン＝隣り合うマスの組</h3>
+<div class="outline-text-3" id="text-ジョイン隣り合うマスの組">
+<p>
+マスの <b>辺を共有する</b> 隣どうしの組を「 <b>ジョイン</b> 」と呼びます。上下左右の 4 方向を数えるのが基本（ <b>ルーク隣接</b> 、チェスのルークが動ける方向）です。
+</p>
+
+<p>
+\(4\times4\) のマスなら、ジョインの総数は
+</p>
+
+<ul class="org-ul">
+<li>横方向：各行 3 本 × 4 行 = 12 本</li>
+<li>縦方向：各列 3 本 × 4 列 = 12 本</li>
+<li><b>合計 24 本</b></li>
+</ul>
+
+<p>
+これはマスの塗り方に関係なく、 <b>盤面の形だけで決まる</b> ことに注意してください（大事な性質です）。
+</p>
+</div>
+</div>
+<div id="outline-container-数えるのは同色のジョインと異色のジョイン" class="outline-3">
+<h3 id="数えるのは同色のジョインと異色のジョイン">2.2 数えるのは「同色のジョイン」と「異色のジョイン」</h3>
+<div class="outline-text-3" id="text-数えるのは同色のジョインと異色のジョイン">
+<p>
+24 本のジョインを、次の 3 種類に分類します。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">記号</th>
+<th scope="col" class="org-left">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>BB</b></td>
+<td class="org-left">黒と黒の境（同色）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>WW</b></td>
+<td class="org-left">白と白の境（同色）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>BW</b></td>
+<td class="org-left">黒と白の境（異色＝色の変わり目）</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+必ず <b>BB + WW + BW = ジョイン総数</b> になります。
+</p>
+</div>
+</div>
+<div id="outline-container-つのパターンを実際に数えてみる" class="outline-3">
+<h3 id="つのパターンを実際に数えてみる">2.3 3 つのパターンを実際に数えてみる</h3>
+<div class="outline-text-3" id="text-つのパターンを実際に数えてみる">
+<p>
+<b>パターン A（固まっている）</b> <code>BBWW / BBWW / BBWW / BBWW</code>
+</p>
+
+<ul class="org-ul">
+<li>横のジョイン：各行で「BB」「BW」「WW」→ 同色 2 本、異色 1 本。4 行で <b>同色 8 本、異色 4 本</b></li>
+<li>縦のジョイン：各列は全部同じ色 → <b>同色 12 本、異色 0 本</b></li>
+<li>合計： <b>同色 20 本、異色 4 本</b></li>
+</ul>
+
+<p>
+<b>パターン B（チェッカー模様）</b>
+</p>
+
+<ul class="org-ul">
+<li>すべてのジョインで色が変わる → <b>同色 0 本、異色 24 本</b></li>
+</ul>
+
+<p>
+<b>パターン C（ランダム）</b>
+</p>
+
+<ul class="org-ul">
+<li>この例では <b>同色 8 本、異色 16 本</b> （ランダムなので毎回変わります。後で「期待値」を説明します）</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-ここが核心境界線の長さで模様がわかる" class="outline-3">
+<h3 id="ここが核心境界線の長さで模様がわかる">2.4 ここが核心：境界線の長さで「模様」がわかる</h3>
+<div class="outline-text-3" id="text-ここが核心境界線の長さで模様がわかる">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">パターン</th>
+<th scope="col" class="org-left">同色ジョイン</th>
+<th scope="col" class="org-left">異色ジョイン（境界線）</th>
+<th scope="col" class="org-left">直感</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">A クラスタ</td>
+<td class="org-left"><b>多い</b> （20）</td>
+<td class="org-left"><b>少ない</b> （4）</td>
+<td class="org-left">境界線が短い＝大きな塊</td>
+</tr>
+
+<tr>
+<td class="org-left">B チェッカー</td>
+<td class="org-left"><b>少ない</b> （0）</td>
+<td class="org-left"><b>多い</b> （24）</td>
+<td class="org-left">境界線だらけ</td>
+</tr>
+
+<tr>
+<td class="org-left">C ランダム</td>
+<td class="org-left">中間（例：8）</td>
+<td class="org-left">中間（例：16）</td>
+<td class="org-left">でこぼこ</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>「色の変わり目が少ない＝固まっている」「変わり目が多い＝散らばっている」。</b> Join-Count 検定のアイデアは、これだけです。
+</p>
+
+<blockquote>
+<p>
+<b>たとえ話</b> ：黒い布と白い布を縫い合わせたとき、 <b>縫い目（境界線）の長さ</b> が短ければ大きな布 2 枚、長ければ細かいパッチワーク。ジョインを数えるのは、縫い目の長さを測っているのと同じです。
+</p>
+</blockquote>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-第-3-章-偶然かもしれないをどう否定するか" class="outline-2">
+<h2 id="第-3-章-偶然かもしれないをどう否定するか">第 3 章 「偶然かもしれない」をどう否定するか</h2>
+<div class="outline-text-2" id="text-第-3-章-偶然かもしれないをどう否定するか">
+</div>
+<div id="outline-container-まず偶然なら何本かを計算する" class="outline-3">
+<h3 id="まず偶然なら何本かを計算する">3.1 まず「偶然なら何本か」を計算する</h3>
+<div class="outline-text-3" id="text-まず偶然なら何本かを計算する">
+<p>
+パターン A で同色ジョインが 20 本でした。でも、これは「多すぎる」と言えるのでしょうか？ 「偶然でも 15 本くらいにはなるのでは？」と思うのが科学者の態度です。
+</p>
+
+<p>
+そこで、 <b>完全にランダムに塗ったら平均何本になるか</b> を計算します。これを <b>期待値</b> と呼びます。
+</p>
+</div>
+<div id="outline-container-やさしい例3times3-のマスで手計算" class="outline-4">
+<h4 id="やさしい例3times3-のマスで手計算">やさしい例：\(3\times3\) のマスで手計算</h4>
+<div class="outline-text-4" id="text-やさしい例3times3-のマスで手計算">
+<pre class="example" id="orgf7dad13">
+■ ■ □
+■ □ □
+□ □ □
+</pre>
+
+<p>
+黒 3 個、白 6 個。ジョインは 12 本（横 6 + 縦 6）。
+</p>
+
+<p>
+ランダムに 2 マスを選んだとき、両方が黒である確率は
+</p>
+
+<p>
+\[
+\frac{3}{9}\times\frac{2}{8}=\frac{6}{72}=\frac{1}{12}
+\]
+</p>
+
+<p>
+（1 個目が黒の確率 \(\frac39\)、2 個目も黒の確率 \(\frac28\)。） 同様に、両方が白である確率は
+</p>
+
+<p>
+\[
+\frac{6}{9}\times\frac{5}{8}=\frac{30}{72}=\frac{5}{12}
+\]
+</p>
+
+<p>
+したがって、 <b>1 本のジョインが同色になる確率</b> は
+</p>
+
+<p>
+\[
+\frac{1}{12}+\frac{5}{12}=\frac{6}{12}=\frac{1}{2}
+\]
+</p>
+
+<p>
+期待値は
+</p>
+
+<p>
+\[
+\mathbb{E}[\text{同色}]=12\times\frac12=6.0 \text{ 本},\qquad
+\mathbb{E}[BB]=12\times\frac{1}{12}=1.0 \text{ 本}
+\]
+</p>
+
+<p>
+ところが実際の地図を数えると <b>同色 8 本、BB 2 本</b> 。どちらも期待より多く、 「この地図は偶然より少し固まっている」と読めます（ただし後の章でわかるように、 この程度の差はまだ偶然の範囲です）。
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-期待値の公式2-色ランダム配置" class="outline-3">
+<h3 id="期待値の公式2-色ランダム配置">3.2 期待値の公式（2 色・ランダム配置）</h3>
+<div class="outline-text-3" id="text-期待値の公式2-色ランダム配置">
+<p>
+各色のマス数を固定してランダムに並べ替えるモデル（ <b>置換モデル</b> ）では、期待値はとてもきれいな形になります。
+</p>
+
+<p>
+\[
+\mathbb{E}[BB] = (\text{ジョイン総数}) \times \frac{N_B(N_B-1)}{n(n-1)}
+\]
+</p>
+
+<ul class="org-ul">
+<li>\(N_B\)：黒のマス数、\(n\)：全マス数</li>
+<li>\(\dfrac{N_B(N_B-1)}{n(n-1)}\) は「2 マスを選んだとき両方黒の確率」</li>
+</ul>
+
+<p>
+\(N_B = n/2\) のとき、これはほぼ \(1/4\) になります。同様に白も \(1/4\)。合わせて <b>同色の期待値はほぼ半分</b> 、つまり
+</p>
+
+<blockquote>
+<p>
+<b>白黒が半々のランダム地図では、ジョインの約 50% が同色になる。</b>
+</p>
+</blockquote>
+
+<p>
+パターン A（4×4）で確かめましょう。\(N_B=N_W=8\)、\(n=16\)、ジョイン 24 本：
+</p>
+
+<p>
+\[
+\mathbb{E}[\text{同色}] = 24 \times \left(\frac{8\cdot7}{16\cdot15}+\frac{8\cdot7}{16\cdot15}\right) = 24 \times \frac{112}{240} = 11.2
+\]
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">パターン</th>
+<th scope="col" class="org-left">同色ジョイン実測</th>
+<th scope="col" class="org-right">偶然の期待値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">A クラスタ</td>
+<td class="org-left"><b>20</b></td>
+<td class="org-right">11.2</td>
+</tr>
+
+<tr>
+<td class="org-left">B チェッカー</td>
+<td class="org-left"><b>0</b></td>
+<td class="org-right">11.2</td>
+</tr>
+
+<tr>
+<td class="org-left">C ランダム</td>
+<td class="org-left">8（この例）</td>
+<td class="org-right">11.2</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+A は期待の約 1.8 倍、B は 0。こう見ると「偶然とは思えない」という感触が湧いてきます。
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-第-4-章-z-スコアと-p-値-偶然の物差し" class="outline-2">
+<h2 id="第-4-章-z-スコアと-p-値-偶然の物差し">第 4 章 Z スコアと p 値 &#x2014; 「偶然」の物差し</h2>
+<div class="outline-text-2" id="text-第-4-章-z-スコアと-p-値-偶然の物差し">
+</div>
+<div id="outline-container-ばらつきも知らないと比べられない" class="outline-3">
+<h3 id="ばらつきも知らないと比べられない">4.1 ばらつきも知らないと比べられない</h3>
+<div class="outline-text-3" id="text-ばらつきも知らないと比べられない">
+<p>
+期待値だけでは不十分です。ランダムでも「たまたま 15 本」になることはあります。そこで <b>ばらつき（分散）</b> が必要です。
+</p>
+
+<p>
+\[
+Z = \frac{\text{実測} - \text{期待値}}{\sqrt{\text{分散}}}
+\]
+</p>
+
+<p>
+これが <b>Z スコア</b> 。「期待から標準偏差何個分ずれているか」を表します。
+</p>
+
+<p>
+ざっくりした目安：
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Z スコア</th>
+<th scope="col" class="org-left">解釈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">0 前後</td>
+<td class="org-left">ランダムと区別がつかない</td>
+</tr>
+
+<tr>
+<td class="org-left">±2 以上</td>
+<td class="org-left">偶然では起きにくい（5% 水準の目安）</td>
+</tr>
+
+<tr>
+<td class="org-left">±3 以上</td>
+<td class="org-left">かなり珍しい（1% 水準の目安）</td>
+</tr>
+
+<tr>
+<td class="org-left">±4 以上</td>
+<td class="org-left">ほぼ偶然とは考えにくい</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-実際の数字で見てみる" class="outline-3">
+<h3 id="実際の数字で見てみる">4.2 実際の数字で見てみる</h3>
+<div class="outline-text-3" id="text-実際の数字で見てみる">
+<p>
+先ほどの 4×4 の例（白黒 8 個ずつ、ジョイン 24 本）で、黒-黒ジョインについて計算すると：
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">パターン</th>
+<th scope="col" class="org-right">BB 実測</th>
+<th scope="col" class="org-right">期待値</th>
+<th scope="col" class="org-right">分散</th>
+<th scope="col" class="org-left">Z スコア</th>
+<th scope="col" class="org-left">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">A クラスタ</td>
+<td class="org-right">10</td>
+<td class="org-right">5.6</td>
+<td class="org-right">1.87</td>
+<td class="org-left"><b>+3.22</b></td>
+<td class="org-left">正の自己相関（固まっている）</td>
+</tr>
+
+<tr>
+<td class="org-left">B チェッカー</td>
+<td class="org-right">0</td>
+<td class="org-right">5.6</td>
+<td class="org-right">1.87</td>
+<td class="org-left"><b>−4.09</b></td>
+<td class="org-left">負の自己相関（散らばっている）</td>
+</tr>
+
+<tr>
+<td class="org-left">C ランダム</td>
+<td class="org-right">4</td>
+<td class="org-right">5.6</td>
+<td class="org-right">1.87</td>
+<td class="org-left"><b>−1.17</b></td>
+<td class="org-left">ランダムの範囲</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Z が +3.22 なら「偶然ではない」と自信を持って言えます。Z が −4.09 なら「チェッカー模様のように、わざと互い違いになっている」と言えます。
+</p>
+</div>
+</div>
+<div id="outline-container-p-値の読み方" class="outline-3">
+<h3 id="p-値の読み方">4.3 p 値の読み方</h3>
+<div class="outline-text-3" id="text-p-値の読み方">
+<p>
+<b>p 値</b> は「もし完全にランダムだったら、今回以上に極端な結果が出る確率」です。
+</p>
+
+<ul class="org-ul">
+<li>\(p = 0.03\) → ランダムだったら 3% の確率でこうなる → 「珍しい」</li>
+<li>\(p = 0.60\) → ランダムでも 60% 起こる → 「よくあること」</li>
+</ul>
+
+<p>
+<b>よくある誤解</b> に注意してください。
+</p>
+
+<blockquote>
+<p>
+❌ 「p 値が小さい＝効果が大きい」 ⭕ 「p 値が小さい＝偶然とは考えにくい」。効果の大きさは <b>別に</b> 見る（実測 ÷ 期待値など）。
+</p>
+</blockquote>
+
+<p>
+マス目が大きくなれば、ごくわずかな偏りでも p 値は小さくなります。 <b>「有意」と「重要」は別物</b> です。
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-第-5-章-色がたくさんあるとき-20-色の世界" class="outline-2">
+<h2 id="第-5-章-色がたくさんあるとき-20-色の世界">第 5 章 色がたくさんあるとき &#x2014; 20 色の世界</h2>
+<div class="outline-text-2" id="text-第-5-章-色がたくさんあるとき-20-色の世界">
+<p>
+現実の地図は白黒だけではありません。土地利用図（森林・田畑・住宅・商業・工場・水域&#x2026;）、地質図、言語分布、投票結果など、 <b>たくさんのカテゴリ</b> があります。
+</p>
+</div>
+<div id="outline-container-色が増えると同色は減る" class="outline-3">
+<h3 id="色が増えると同色は減る">5.1 色が増えると「同色」は減る</h3>
+<div class="outline-text-3" id="text-色が増えると同色は減る">
+<p>
+ランダムに塗ったとき、1 本のジョインが同色になる確率は
+</p>
+
+<p>
+\[
+\sum_r (\text{色 } r \text{ の割合})^2
+\]
+</p>
+
+<p>
+です。色が 2 色で半々なら \(0.5^2+0.5^2 = 0.5\)（50%）。 <b>20 色が均等</b> なら \(20 \times (1/20)^2 = 0.05\)（ <b>5%</b> ）。
+</p>
+
+<blockquote>
+<p>
+<b>直感</b> ：色が増えるほど「たまたま隣が同じ色」は起こりにくくなる。だから「同色ジョインが多い」ことの意味も、色数によって変わる。 <b>必ず期待値と比べる</b> 必要があります。
+</p>
+</blockquote>
+</div>
+</div>
+<div id="outline-container-ペアごとの表ジョイン行列" class="outline-3">
+<h3 id="ペアごとの表ジョイン行列">5.2 ペアごとの表（ジョイン行列）</h3>
+<div class="outline-text-3" id="text-ペアごとの表ジョイン行列">
+<p>
+色が \(k\) 個あるとき、結果は \(k \times k\) の表になります。行と列が色で、マス目が「その 2 色のジョイン数」です。
+</p>
+
+<p>
+3 色（森林・住宅・水域）の例：
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&#xa0;</th>
+<th scope="col" class="org-right">森林</th>
+<th scope="col" class="org-right">住宅</th>
+<th scope="col" class="org-right">水域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>森林</b></td>
+<td class="org-right">42</td>
+<td class="org-right">8</td>
+<td class="org-right">3</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>住宅</b></td>
+<td class="org-right">8</td>
+<td class="org-right">31</td>
+<td class="org-right">5</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>水域</b></td>
+<td class="org-right">3</td>
+<td class="org-right">5</td>
+<td class="org-right">18</td>
+</tr>
+</tbody>
+</table>
+
+<ul class="org-ul">
+<li><b>対角（42, 31, 18）</b> ：同じ色どうしのジョイン。大きいほど「その色がまとまっている」。</li>
+<li><b>非対角（8, 3, 5）</b> ：異なる色の接し合い。大きいほど「その 2 色はよく隣り合う」。</li>
+</ul>
+
+<p>
+この表の見方：
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">読み取れること</th>
+<th scope="col" class="org-left">例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">森林がもっとも凝集</td>
+<td class="org-left">対角 42 が最大</td>
+</tr>
+
+<tr>
+<td class="org-left">住宅と水域はやや接しにくい</td>
+<td class="org-left">非対角 5 が小さい（水域は住宅を避ける？）</td>
+</tr>
+
+<tr>
+<td class="org-left">森林と水域はほとんど接しない</td>
+<td class="org-left">3 が最小</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+それぞれについて期待値と Z スコアを出せば、「この 2 色は有意に接しやすい／避け合っている」と言えます。
+</p>
+</div>
+</div>
+<div id="outline-container-色が増えたときの注意" class="outline-3">
+<h3 id="色が増えたときの注意">5.3 色が増えたときの注意</h3>
+<div class="outline-text-3" id="text-色が増えたときの注意">
+<ol class="org-ol">
+<li><b>多重比較</b> ：20 色なら 190 通りのペア。何も補正しないと、偶然「有意」が 10 個近く出ます。補正するか、「まず全体としてランダムか」を検定してから個別に見る。</li>
+<li><b>少なすぎる色</b> ：1 個しかない色は「同色ジョイン」が原理的に 0。検定できない（＝判定不能）。</li>
+<li><b>全体の指標</b> ：まずは「同色ジョインの合計」で全体の固まり具合を見るのが安全。</li>
+</ol>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-第-6-章-どこで使われている-身近な応用" class="outline-2">
+<h2 id="第-6-章-どこで使われている-身近な応用">第 6 章 どこで使われている？ &#x2014; 身近な応用</h2>
+<div class="outline-text-2" id="text-第-6-章-どこで使われている-身近な応用">
+</div>
+<div id="outline-container-感染症公衆衛生" class="outline-3">
+<h3 id="感染症公衆衛生">6.1 感染症・公衆衛生</h3>
+<div class="outline-text-3" id="text-感染症公衆衛生">
+<p>
+<b>問い</b> ：感染者は空間的に集まっているか、それとも偶然の散らばりか？
+</p>
+
+<ul class="org-ul">
+<li>集まっていれば → 感染源・媒介者の存在、接触ネットワークの存在を示唆</li>
+<li>自治体のクラスター対策、ワクチン配分の根拠に</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-小売出店戦略" class="outline-3">
+<h3 id="小売出店戦略">6.2 小売・出店戦略</h3>
+<div class="outline-text-3" id="text-小売出店戦略">
+<p>
+<b>問い</b> ：同業チェーン店は近くに出店しがちか（ <b>共存</b> ）、それとも距離を取るか（ <b>棲み分け</b> ）？
+</p>
+
+<ul class="org-ul">
+<li>同色ジョイン（同チェーン同士）が多い → カニバリ（共食い）リスクの把握</li>
+<li>異色ジョインが多い → 競合が意識的に距離を取っている可能性</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-土地利用都市計画" class="outline-3">
+<h3 id="土地利用都市計画">6.3 土地利用・都市計画</h3>
+<div class="outline-text-3" id="text-土地利用都市計画">
+<p>
+<b>問い</b> ：住宅地はまとまっているか、それとも商業地とモザイク状に混ざっているか？
+</p>
+
+<ul class="org-ul">
+<li>同色ジョインが多い → 用途地域が機能的に分離</li>
+<li>少ない → 混在型の市街地</li>
+<li>緑地の分断（ fragmentation ）の指標としても使える</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-選挙世論" class="outline-3">
+<h3 id="選挙世論">6.4 選挙・世論</h3>
+<div class="outline-text-3" id="text-選挙世論">
+<p>
+<b>問い</b> ：与党支持は地域的に固まっているか？
+</p>
+
+<ul class="org-ul">
+<li>「都市部は野党、農村部は与党」のような地理的分断の定量化</li>
+<li>ただし <b>生態学的誤謬</b> （地域の傾向を個人に当てはめる誤り）に注意</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-生態学" class="outline-3">
+<h3 id="生態学">6.5 生態学</h3>
+<div class="outline-text-3" id="text-生態学">
+<p>
+<b>問い</b> ：特定の樹種は群生するか？ 縄張りは重なるか？
+</p>
+
+<ul class="org-ul">
+<li>森林の樹種分布、鳥の巣の分布、サンゴの被度など</li>
+<li>競争・共生・撹乱の影響を評価</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-考古学言語学" class="outline-3">
+<h3 id="考古学言語学">6.6 考古学・言語学</h3>
+<div class="outline-text-3" id="text-考古学言語学">
+<ul class="org-ul">
+<li>遺跡の分布が「文化圏」としてまとまっているか</li>
+<li>方言の分布が地理的に連続しているか</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-第-7-章-よくある疑問-qa" class="outline-2">
+<h2 id="第-7-章-よくある疑問-qa">第 7 章 よくある疑問 Q&amp;A</h2>
+<div class="outline-text-2" id="text-第-7-章-よくある疑問-qa">
+<p>
+<b>Q1. 斜めのマスは隣とみなすの？</b> A. 2 通りの流儀があります。 <b>ルーク</b> （上下左右の 4 方向）と <b>クイーン</b> （斜めも含む 8 方向）。  どちらを使うかで結果が変わるので、 <b>事前に決めて明記</b> します。連続した地図ではクイーン、格子状の区画ではルークが一般的です。
+</p>
+
+<p>
+<b>Q2. 地図の端っこのマスはどう扱うの？</b> A. 2 通りあります。  - <b>固定境界</b> ：端のマスは隣が少ない（現実の地図）  - <b>トーラス境界</b> ：右端と左端、上端と下端がつながる（理論的・端の影響を消す）  端の扱いで分散が変わるので、結果が安定しているか確認するとよいです。
+</p>
+
+<p>
+<b>Q3. クラスターの「個数」を数えるのではダメ？</b> A. ダメではありませんが、基準が恣意的になります（何個集まればクラスター？）。  Join-Count は「境界線の長さ」という <b>客観的で連続的な量</b> で測るので、閾値が要りません。
+</p>
+
+<p>
+<b>Q4. 「有意」なら「集まっている原因がある」と言える？</b> A. いいえ。有意性は「ランダムでは説明しにくい」ことの証明であって、 <b>原因の証明ではありません</b> 。拡散・相互作用・地形の制約など、複数の説明があり得ます。
+</p>
+
+<p>
+<b>Q5. マスの区切り方を変えたら結果が変わる？</b> A. 変わります。これは <b>MAUP（可変面域単位問題）</b> と呼ばれる空間データの宿命的な問題です。区切りを変えて結果が安定か確認しましょう。
+</p>
+
+<p>
+<b>Q6. マス目が小さいと判定できない？</b> A. その通りです。\(5\times5\) 程度だと、よほど極端でない限り有意になりません。小さな盤では <b>モンテカルロ法（シミュレーション）</b> で正確な p 値を出すのがおすすめです。
+</p>
+
+<p>
+<b>Q7. 1 色しかない場合は？</b> A. 同色ジョインが全部、異色ジョインが 0。分散も 0 になるので検定はできません（「判定不能」）。 <b>2 色以上、各色 2 個以上</b> が実用的な最低条件です。
+</p>
+
+<p>
+<b>Q8. 色が 20 個もあると、何を見ればいい？</b> A. まず「同色ジョインの合計」で全体の固まり具合を見て、次に対角成分で「どの色が固まっているか」、最後に非対角で「どのペアが接しやすいか」の順に掘り下げるのがおすすめです。
+</p>
+
+<hr />
+</div>
+</div>
+<div id="outline-container-第-8-章-手を動かしてみよう-web-アプリの使い方" class="outline-2">
+<h2 id="第-8-章-手を動かしてみよう-web-アプリの使い方">第 8 章 手を動かしてみよう &#x2014; Web アプリの使い方</h2>
+<div class="outline-text-2" id="text-第-8-章-手を動かしてみよう-web-アプリの使い方">
+<p>
+このプロジェクトには、ブラウザだけで動く学習用アプリがあります（ <code>app/index.html</code> ）。
+</p>
+</div>
+<div id="outline-container-基本の流れ" class="outline-3">
+<h3 id="基本の流れ">8.1 基本の流れ</h3>
+<div class="outline-text-3" id="text-基本の流れ">
+<ol class="org-ol">
+<li><b>盤面の大きさを選ぶ</b> （\(6\times6\) 〜 \(20\times20\)）</li>
+<li><b>色を選んでマスを塗る</b> （クリック or ドラッグ）</li>
+<li><b>プリセットで一発再現</b> （クラスタ／チェッカー／ランダム）</li>
+<li>右側のダッシュボードで <b>実測・期待値・Z スコア・p 値</b> を確認</li>
+<li><b>「置換シミュレーション」</b> を実行して、ヒストグラムの中に自分の地図がどこに位置するかを見る</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-おすすめの実験" class="outline-3">
+<h3 id="おすすめの実験">8.2 おすすめの実験</h3>
+<div class="outline-text-3" id="text-おすすめの実験">
+<p>
+<b>実験 1：境界線を目で見る</b>  「同色の境目をハイライト」をオンにすると、数えているジョインが光ります。クラスタとチェッカーで境界線の長さを比べてみましょう。
+</p>
+
+<p>
+<b>実験 2：少しずつ崩す</b>  クラスタ配置から 1 マスずつ色を変えて、Z スコアがどう下がるか観察。「統計的に有意」の境目が体感できます。
+</p>
+
+<p>
+<b>実験 3：色数を増やす</b>  2 色 → 5 色 → 20 色と増やして、期待値（同色ジョイン）がどんどん小さくなるのを確認。第 5 章の \(\sum \pi_r^2\) の話が腑に落ちます。
+</p>
+
+<p>
+<b>実験 4：ルークとクイーンを切り替える</b>  同じ地図で隣接定義だけ変えると、Z スコアが変わることを確認。
+</p>
+
+<p>
+<b>実験 5：端の扱いを変える</b>  固定境界とトーラス境界を切り替えて、端の影響を観察。
+</p>
+
+<p>
+<b>実験 6：シミュレーションの分布を見る</b>  観測値がヒストグラムの裾にあれば「珍しい」、中央にあれば「よくある」。p 値の意味が視覚的にわかります。
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-まとめ-たった-3-つのステップ" class="outline-2">
+<h2 id="まとめ-たった-3-つのステップ">まとめ &#x2014; たった 3 つのステップ</h2>
+<div class="outline-text-2" id="text-まとめ-たった-3-つのステップ">
+<p>
+Join-Count 検定は、結局これだけです。
+</p>
+
+<ol class="org-ol">
+<li><b>数える</b> ：隣り合うマスの組を、同色／異色に分類する</li>
+<li><b>比べる</b> ：ランダムなら何本になるか（期待値）と、どれくらいばらつくか（分散）を計算する</li>
+<li><b>判定する</b> ：ずれが大きければ「偶然ではない」と結論する（Z スコア・p 値・シミュレーション）</li>
+</ol>
+
+<blockquote>
+<p>
+<b>心に留めておくこと</b> - 有意 ≠ 重要（効果量も見る） - 有意 ≠ 原因（相関は因果ではない） - 色数・隣接定義・端の扱いで結果は変わる（事前に決めて明記する） - 迷ったらシミュレーション（モンテカルロ）が味方
+</p>
+</blockquote>
+
+<hr />
+</div>
+<div id="outline-container-さらに学びたい方へ" class="outline-3">
+<h3 id="さらに学びたい方へ">さらに学びたい方へ</h3>
+<div class="outline-text-3" id="text-さらに学びたい方へ">
+<ul class="org-ul">
+<li>詳細な数理・導出・実装は同リポジトリの <b><code>reports/detailed_report.md</code></b> を参照してください。</li>
+<li>数式の正しさは <b><code>tools/verify_joincount.py</code></b> で全列挙により検証できます（ <code>python3 tools/verify_joincount.py</code> ）。</li>
+<li>実際に動かすには <b><code>app/index.html</code></b> をブラウザで開いてください。</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: sakanacode</p>
+<p class="date">Created: 2026-12-10 Thu 11:54</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

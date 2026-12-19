@@ -1,0 +1,1445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-12-10 Thu 11:59 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Join-Count 検定 学習シミュレータ 操作説明書</title>
+<meta name="author" content="sakanacode" />
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Join-Count 検定 学習シミュレータ 操作説明書
+<br />
+<span class="subtitle">ブラウザで動く空間統計シミュレータの全機能・用語・FAQ</span>
+</h1>
+<p>
+対象アプリ： <code>app/index.html</code> バージョン：1.0（2026-12） 関連資料： <code>reports/beginner_guide.md</code> （入門）、 <code>reports/detailed_report.md</code> （理論）
+</p>
+
+<hr />
+<div id="outline-container-このアプリでできること" class="outline-2">
+<h2 id="このアプリでできること">1. このアプリでできること</h2>
+<div class="outline-text-2" id="text-このアプリでできること">
+<p>
+マス目（セル）に色を塗って地図をつくり、 <b>その模様が「偶然」か「偏り」か</b> をその場で検定します。
+</p>
+
+<ul class="org-ul">
+<li>2 色（白黒）から <b>最大 20 色</b> まで</li>
+<li>盤面サイズ 6×6 〜 20×20</li>
+<li>隣接の定義： <b>ルーク</b> （上下左右）／ <b>クイーン</b> （斜めも）</li>
+<li>境界条件： <b>固定</b> （端で隣接が減る）／ <b>トーラス</b> （上下左右がつながる）</li>
+<li>帰無モデル： <b>置換（non-free）</b> ／ <b>自由（free）</b></li>
+<li>出力：ジョイン数、期待値、分散、 <b>Z スコア</b> 、 <b>p 値</b> 、効果量、ジョイン行列</li>
+<li><b>モンテカルロ置換検定</b> （帰無分布のヒストグラム）</li>
+<li>数えている境界線の <b>ハイライト表示</b></li>
+</ul>
+
+<p>
+統計の予備知識がなくても、プリセットとシミュレーションだけで「有意とはどういうことか」を体感できます。
+</p>
+
+<hr />
+</div>
+</div>
+<div id="outline-container-起動と動作環境" class="outline-2">
+<h2 id="起動と動作環境">2. 起動と動作環境</h2>
+<div class="outline-text-2" id="text-起動と動作環境">
+</div>
+<div id="outline-container-起動方法" class="outline-3">
+<h3 id="起動方法">2.1 起動方法</h3>
+<div class="outline-text-3" id="text-起動方法">
+<p>
+インストール・ビルド・ネット接続は不要です。
+</p>
+
+<div class="org-src-container">
+<pre class="src src-sh"><span style="color: #555f61;"># </span><span style="color: #555f61;">&#26041;&#27861;A: &#12501;&#12449;&#12452;&#12523;&#12434;&#12381;&#12398;&#12414;&#12414;&#38283;&#12367;
+</span>xdg-open app/index.html        <span style="color: #555f61;"># </span><span style="color: #555f61;">macOS &#12399; open&#12289;Windows &#12399;&#12480;&#12502;&#12523;&#12463;&#12522;&#12483;&#12463;
+</span>
+<span style="color: #555f61;"># </span><span style="color: #555f61;">&#26041;&#27861;B: &#12525;&#12540;&#12459;&#12523;&#12469;&#12540;&#12496;&#32076;&#30001;&#65288;&#25512;&#22888;&#12539;&#25369;&#21205;&#12364;&#23433;&#23450;&#65289;
+</span>python3 -m http.server 8000 --directory app
+<span style="color: #555f61;"># </span><span style="color: #555f61;">&#12502;&#12521;&#12454;&#12470;&#12391; http://localhost:8000/ &#12434;&#38283;&#12367;</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-動作環境" class="outline-3">
+<h3 id="動作環境">2.2 動作環境</h3>
+<div class="outline-text-3" id="text-動作環境">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">項目</th>
+<th scope="col" class="org-left">要件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">ブラウザ</td>
+<td class="org-left">Chrome / Edge / Firefox / Safari の現行版（ <code>&lt;dialog&gt;</code>, Canvas, Pointer Events を使用）</td>
+</tr>
+
+<tr>
+<td class="org-left">サーバ</td>
+<td class="org-left">不要（クライアントサイドのみ）</td>
+</tr>
+
+<tr>
+<td class="org-left">通信</td>
+<td class="org-left">一切なし（CDN も未使用）</td>
+</tr>
+
+<tr>
+<td class="org-left">保存</td>
+<td class="org-left">なし（再読み込みで初期状態に戻ります）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-初期状態" class="outline-3">
+<h3 id="初期状態">2.3 初期状態</h3>
+<div class="outline-text-3" id="text-初期状態">
+<p>
+起動直後は <b>8×8・ルーク・固定境界・2 色</b> で、左半分が黒・右半分が白のクラスタ配置が表示されます。 （ <code>Z = +9.37</code>, <code>p &lt; 0.001</code> の「強い正の空間自己相関」が出ているはずです。）
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-画面構成" class="outline-2">
+<h2 id="画面構成">3. 画面構成</h2>
+<div class="outline-text-2" id="text-画面構成">
+<pre class="example" id="org0c7a71f">
+┌──────────────────────────────────────────────────────────────┐
+│ ヘッダー：タイトル／[使い方]                                  │
+├───────────────────────────┬──────────────────────────────────┤
+│ ■ 盤面パネル（左）         │ ■ 解析結果パネル（右）            │
+│  ・設定（サイズ /隣接/ 境界/  │  ・サンプリング切替（置換/自由）  │
+│    モード）                │  ・判定バナー                     │
+│  ・キャンバス              │  ・サマリーカード 4 枚            │
+│  ・ツール（ペン等）        │  ・色ごとの同色ジョイン表         │
+│  ・パレット                │  ・ジョイン行列                   │
+│  ・プリセット              │  ・モンテカルロ置換検定           │
+│                            │  ・表示（ハイライト）             │
+└───────────────────────────┴──────────────────────────────────┘
+</pre>
+
+<p>
+画面幅が 1080px 未満になると 1 列に積まれます。 各ボタンや見出しにマウスを乗せると解説が表示されます（<a href="#ホバー解説ツールチップ">4.5</a>）。
+</p>
+
+<hr />
+</div>
+</div>
+<div id="outline-container-基本操作" class="outline-2">
+<h2 id="基本操作">4. 基本操作</h2>
+<div class="outline-text-2" id="text-基本操作">
+</div>
+<div id="outline-container-セルを塗る" class="outline-3">
+<h3 id="セルを塗る">4.1 セルを塗る</h3>
+<div class="outline-text-3" id="text-セルを塗る">
+<ol class="org-ol">
+<li><b>パレット</b> で色をクリックして選択（選択中の色は青い枠）</li>
+<li>盤面をクリック、または <b>ドラッグ</b> して連続で塗る</li>
+<li>解析結果は <b>即時</b> に更新されます</li>
+</ol>
+
+<p>
+ドラッグ中はセル間が補間されるため、素早く動かしても塗り漏れしません。
+</p>
+</div>
+</div>
+<div id="outline-container-ツール" class="outline-3">
+<h3 id="ツール">4.2 ツール</h3>
+<div class="outline-text-3" id="text-ツール">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">ツール</th>
+<th scope="col" class="org-left">動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>ペン</b></td>
+<td class="org-left">選択色で塗る（既定）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>バケツ</b></td>
+<td class="org-left">クリックしたセルと同色で <b>連結した領域</b> をまとめて塗る（上下左右の 4 連結）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>スポイト</b></td>
+<td class="org-left">クリックしたセルの色を選択色にする</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>消しゴム</b></td>
+<td class="org-left">セルを <b>空</b> にする（解析から除外）</td>
+</tr>
+</tbody>
+</table>
+
+<blockquote>
+<p>
+<b>空セルとは</b> ：色が未割当のセルです。薄い斜線で表示され、 <b>そのセルに接するジョインは数えられません</b> 。 地図の外側や欠測領域を表現するのに使います。全セルが空だと検定できません。
+</p>
+</blockquote>
+</div>
+</div>
+<div id="outline-container-色パレットの管理" class="outline-3">
+<h3 id="色パレットの管理">4.3 色（パレット）の管理</h3>
+<div class="outline-text-3" id="text-色パレットの管理">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">操作</th>
+<th scope="col" class="org-left">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">スウォッチをクリック</td>
+<td class="org-left">描画する色を選択</td>
+</tr>
+
+<tr>
+<td class="org-left">スウォッチを <b>ダブルクリック</b></td>
+<td class="org-left">色の名前を変更（12 文字まで）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>＋ 色を追加</b></td>
+<td class="org-left">未使用の既定色を追加（上限 20 色）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>－ 選択色を削除</b></td>
+<td class="org-left">選択中の色を削除。その色のセルは <b>空</b> になります（確認あり）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>20色にする</b></td>
+<td class="org-left">パレットを 20 色に拡張（多色モードに自動切替）</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+スウォッチの下の数字は <b>その色のセル数</b> です。
+</p>
+
+<blockquote>
+<p>
+色を削除すると、以降の色番号が繰り上がります（内部で自動的に振り直されます）。 見た目は変わりませんが、 <b>モンテカルロの結果はリセット</b> されます。
+</p>
+</blockquote>
+</div>
+</div>
+<div id="outline-container-盤面の設定" class="outline-3">
+<h3 id="盤面の設定">4.4 盤面の設定</h3>
+<div class="outline-text-3" id="text-盤面の設定">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">設定</th>
+<th scope="col" class="org-left">選択肢</th>
+<th scope="col" class="org-left">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>サイズ</b></td>
+<td class="org-left">6×6 / 8×8 / 10×10 / 12×12 / 16×16 / 20×20</td>
+<td class="org-left">セル数。大きいほど検出力が上がる</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>隣接</b></td>
+<td class="org-left">ルーク / クイーン</td>
+<td class="org-left">斜めを隣とみなすか</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>境界</b></td>
+<td class="org-left">固定 / トーラス</td>
+<td class="org-left">端の扱い（下記）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>モード</b></td>
+<td class="org-left">2色（白黒） / 多色（最大20色）</td>
+<td class="org-left">パレットに出す色数</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>境界の違い</b>
+</p>
+
+<ul class="org-ul">
+<li><b>固定</b> ：盤の端では隣接が減る（現実の地図と同じ）。端のセルはジョイン数への寄与が小さい。</li>
+<li><b>トーラス</b> ：右端と左端、上端と下端がつながる（ドーナツ状）。端の効果を除きたいときに使う。</li>
+</ul>
+
+<p>
+<b>サイズを変えたときの挙動</b>
+</p>
+
+<ul class="org-ul">
+<li>既存の模様は <b>左上に保持</b> され、増えた部分は <b>空セル</b> になります。</li>
+<li>全マスを塗り直したいときはプリセットを使うか、範囲を塗ってください。</li>
+</ul>
+
+<p>
+<b>モードを変えたときの挙動</b>
+</p>
+
+<ul class="org-ul">
+<li><b>2色モードへ</b> ：3 色目以降のセルは <b>白に統合</b> されます（確認ダイアログが出ます）。</li>
+<li><b>多色モードへ</b> ：パレットが 6 色未満なら自動で 6 色まで増えます。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-ホバー解説ツールチップ" class="outline-3">
+<h3 id="ホバー解説ツールチップ">4.5 ホバー解説（ツールチップ）</h3>
+<div class="outline-text-3" id="text-ホバー解説ツールチップ">
+<p>
+<b>ボタンや見出しにマウスを乗せると、その機能の解説がポップアップ表示されます。</b>
+</p>
+
+<ul class="org-ul">
+<li>対象：設定の各項目、ツール、パレット、プリセット、サンプリング切替、 サマリーカード、表の列見出し、ジョイン行列のセル、モンテカルロの各項目、 ハイライトのチェックボックスなど</li>
+<li>キーボード操作時は、 <b>フォーカスを合わせても表示</b> されます（Tab キーで移動）</li>
+<li>表示は約 0.13 秒後、マウスを外すと自動的に消えます。 <code>Esc</code> キーでも閉じられます</li>
+<li>画面の端では上下左右に自動で位置を調整し、画面外にはみ出しません</li>
+<li>スクロールや画面リサイズにも追従します</li>
+</ul>
+
+<blockquote>
+<p>
+解説がある項目は、表の見出しに <b>点線の下線</b> 、カードなどでは <b>ヘルプ用カーソル</b> が付きます。 各項目の詳しい意味は、この説明書の第 5 章以降も参照してください。
+</p>
+</blockquote>
+</div>
+</div>
+<div id="outline-container-プリセット" class="outline-3">
+<h3 id="プリセット">4.6 プリセット</h3>
+<div class="outline-text-3" id="text-プリセット">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">プリセット</th>
+<th scope="col" class="org-left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>クラスタ</b></td>
+<td class="org-left">左半分ずつ 2 色（強い正の自己相関）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>チェッカー</b></td>
+<td class="org-left">市松模様（強い負の自己相関）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>ランダム</b></td>
+<td class="org-left">50/50 で無作為（毎回変わります）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>縞模様</b></td>
+<td class="org-left">横ストライプ</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>土地利用風</b></td>
+<td class="org-left">5 色のパッチ（緑・青・茶・黄・灰）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>多色クラスタ</b></td>
+<td class="org-left">6 色がそれぞれ固まる（ボロノイ分割）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>多色市松</b></td>
+<td class="org-left">6 色の周期的配置</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>多色ランダム</b></td>
+<td class="org-left">6 色を無作為に配置</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+プリセットを適用すると、 <b>境界のハイライト設定は解除</b> され、モンテカルロの結果もリセットされます。
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-解析結果の読み方" class="outline-2">
+<h2 id="解析結果の読み方">5. 解析結果の読み方</h2>
+<div class="outline-text-2" id="text-解析結果の読み方">
+</div>
+<div id="outline-container-判定バナー最上部" class="outline-3">
+<h3 id="判定バナー最上部">5.1 判定バナー（最上部）</h3>
+<div class="outline-text-3" id="text-判定バナー最上部">
+<p>
+同色ジョインの合計について、Z スコアで 3 段階に判定します。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">表示</th>
+<th scope="col" class="org-left">条件</th>
+<th scope="col" class="org-left">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>▲ 正の空間自己相関（クラスタ型）</b></td>
+<td class="org-left">\(Z \ge 1.96\)</td>
+<td class="org-left">同色の隣接が期待より多い＝色が固まっている</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>▼ 負の空間自己相関（分散型）</b></td>
+<td class="org-left">\(Z \le -1.96\)</td>
+<td class="org-left">同色の隣接が期待より少ない＝色が互い違い</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>＝ 空間的ランダムの範囲</b></td>
+<td class="org-left">上記以外</td>
+<td class="org-left">偶然のばらつきの範囲内</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>&#x2013; 判定できません</b></td>
+<td class="org-left">分散が 0</td>
+<td class="org-left">色が 1 色しかない、各色 1 セルしかない等</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+バナーには Z と p も併記されます。
+</p>
+</div>
+</div>
+<div id="outline-container-サマリーカード" class="outline-3">
+<h3 id="サマリーカード">5.2 サマリーカード</h3>
+<div class="outline-text-3" id="text-サマリーカード">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">カード</th>
+<th scope="col" class="org-left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>セル数</b></td>
+<td class="org-left">割当済みセル数 / 全マス（空セル数も表示）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>ジョイン L</b></td>
+<td class="org-left">隣接ペアの総数（＝数えている境界線の本数）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>同色ジョイン</b></td>
+<td class="org-left">同色ペアの実測値と期待値、異色ペアの実測値</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Z スコア</b></td>
+<td class="org-left">同色合計の Z と p。正なら青、負なら赤で表示</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-色ごとの同色ジョイン表" class="outline-3">
+<h3 id="色ごとの同色ジョイン表">5.3 色ごとの同色ジョイン表</h3>
+<div class="outline-text-3" id="text-色ごとの同色ジョイン表">
+<p>
+各色について、\(J_{rr}\)（その色どうしの隣接数）を検定します。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">列</th>
+<th scope="col" class="org-left">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>色 / セル</b></td>
+<td class="org-left">色名・セル数（下段は構成比 %）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>観測</b></td>
+<td class="org-left">\(J_{rr}\) の実測値</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>期待</b></td>
+<td class="org-left">ランダム配置での期待値 \(= L\pi_r^2\) 相当</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>分散</b></td>
+<td class="org-left">帰無モデル下の分散</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Z</b></td>
+<td class="org-left">（観測 − 期待）/ 標準偏差</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>p</b></td>
+<td class="org-left">両側 p 値（正規近似）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>観測/期待</b></td>
+<td class="org-left">効果量。1 より大きいほど期待より多い</td>
+</tr>
+</tbody>
+</table>
+
+<ul class="org-ul">
+<li>p &lt; 0.05 の行は <b>薄く強調</b> されます。</li>
+<li><b>Z が正</b> ：その色が固まっている <b>Z が負</b> ：その色が分散している</li>
+<li><b>観測/期待</b> が 1.0 に近いのに p が小さい場合は「統計的に有意だが実質的な差は小さい」と読みます。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-ジョイン行列" class="outline-3">
+<h3 id="ジョイン行列">5.4 ジョイン行列</h3>
+<div class="outline-text-3" id="text-ジョイン行列">
+<p>
+行と列が色、セルが「その 2 色の隣接数」です。 <b>上三角のみ</b> 表示（下三角は対称なので省略）。
+</p>
+
+<ul class="org-ul">
+<li><b>対角</b> ：同じ色どうし（＝ 5.3 の \(J_{rr}\)）</li>
+<li><b>非対角</b> ：異なる 2 色の接し合い（\(J_{rs}\)）</li>
+</ul>
+
+<p>
+表示は 2 通り切り替えられます。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">表示</th>
+<th scope="col" class="org-left">見方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>件数</b></td>
+<td class="org-left">濃い青ほど隣接が多い</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Z スコア</b></td>
+<td class="org-left"><b>青</b> ＝期待より多い（親和的）／ <b>赤</b> ＝期待より少ない（排他的）</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>セルをクリック</b> すると、そのペアの境界が盤面でハイライトされます（もう一度クリックで解除）。 行・列の見出しはスクロールしても固定されます。
+</p>
+</div>
+</div>
+<div id="outline-container-サンプリングモデルの切替右上" class="outline-3">
+<h3 id="サンプリングモデルの切替右上">5.5 サンプリングモデルの切替（右上）</h3>
+<div class="outline-text-3" id="text-サンプリングモデルの切替右上">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">モデル</th>
+<th scope="col" class="org-left">仮定</th>
+<th scope="col" class="org-left">使う場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>置換（non-free）</b> （既定）</td>
+<td class="org-left">各色のセル数を <b>固定</b> し、配置だけランダム</td>
+<td class="org-left">地図の配置パターンを検定する（推奨）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>自由（free）</b></td>
+<td class="org-left">各セルが独立に確率 \(\pi_r\) で色をとる</td>
+<td class="org-left">発生過程をモデル化する。\(\pi_r\) は観測構成比を使用</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+同じ地図でも <b>分散が変わる</b> ため、Z と p が変わります。結論がモデルに依存しないか確認するとよいです。
+</p>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-モンテカルロ置換検定" class="outline-2">
+<h2 id="モンテカルロ置換検定">6. モンテカルロ置換検定</h2>
+<div class="outline-text-2" id="text-モンテカルロ置換検定">
+</div>
+<div id="outline-container-手順" class="outline-3">
+<h3 id="手順">6.1 手順</h3>
+<div class="outline-text-3" id="text-手順">
+<ol class="org-ol">
+<li><b>統計量</b> を選ぶ（同色合計／異色合計／特定の色の同色／特定の色ペア）</li>
+<li><b>反復回数</b> を選ぶ（199 / 499 / 999 / 1,999）</li>
+<li><b>シミュレーション実行</b> を押す</li>
+</ol>
+
+<p>
+色の構成比を保ったままラベルを並べ替え、統計量の帰無分布を作ります（置換モデルに対応）。
+</p>
+</div>
+</div>
+<div id="outline-container-結果の見方" class="outline-3">
+<h3 id="結果の見方">6.2 結果の見方</h3>
+<div class="outline-text-3" id="text-結果の見方">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">要素</th>
+<th scope="col" class="org-left">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">ヒストグラム（青）</td>
+<td class="org-left">帰無分布（並べ替えたときの値の分布）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>赤い棒</b></td>
+<td class="org-left">観測値と同じ側の裾（p 値に対応する領域）</td>
+</tr>
+
+<tr>
+<td class="org-left">青い曲線</td>
+<td class="org-left">正規近似の理論分布</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>赤い破線</b></td>
+<td class="org-left">観測値の位置</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>観測値</b> カード</td>
+<td class="org-left">実際の統計量</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>帰無平均</b> カード</td>
+<td class="org-left">シミュレーションの平均と標準偏差</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>経験 p（両側）</b> カード</td>
+<td class="org-left">偶然でもこれ以上極端になる割合（上側 p も併記）</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>正規近似 Z</b> カード</td>
+<td class="org-left">漸近正規近似による Z と p（比較用）</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>読み方</b> ：観測値の線が分布の <b>裾</b> にあれば「偶然では起きにくい」、 <b>中央</b> にあれば「よくあること」です。
+</p>
+
+<blockquote>
+<p>
+p 値は <code>(該当回数 + 1) / (反復回数 + 1)</code> で計算します（0 にならないための慣例）。 反復回数が 999 なら、p の最小値は約 0.001 です。
+</p>
+</blockquote>
+</div>
+</div>
+<div id="outline-container-注意" class="outline-3">
+<h3 id="注意">6.3 注意</h3>
+<div class="outline-text-3" id="text-注意">
+<ul class="org-ul">
+<li>統計量を変える、盤面を編集する、サイズや隣接を変えると、 <b>結果はクリア</b> されます（再実行してください）。</li>
+<li>乱数シードは固定（20240101）なので、同じ盤面・同じ設定なら <b>同じ結果</b> になります。</li>
+<li>反復回数を増やすと p の粒度が細かくなりますが、時間もかかります（20×20・1999 回でも 1 秒未満が目安）。</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-境界のハイライト" class="outline-2">
+<h2 id="境界のハイライト">7. 境界のハイライト</h2>
+<div class="outline-text-2" id="text-境界のハイライト">
+<p>
+「表示」欄のチェックボックスで、 <b>数えているジョイン</b> を盤面上に線で表示します。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">チェック</th>
+<th scope="col" class="org-left">表示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>同色の境界をハイライト</b></td>
+<td class="org-left">同色ペアを水色の線で表示</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>異色の境界をハイライト</b></td>
+<td class="org-left">異色ペアを赤い線で表示</td>
+</tr>
+
+<tr>
+<td class="org-left">両方オン</td>
+<td class="org-left">両方を同時表示</td>
+</tr>
+
+<tr>
+<td class="org-left">行列セルをクリック</td>
+<td class="org-left">そのペアだけを紫の線で表示</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+線の本数が <b>そのままジョイン数</b> です。クラスタとチェッカーで見比べると、 「境界線が短い＝固まっている」「境界線だらけ＝散らばっている」が一目でわかります。
+</p>
+
+<hr />
+</div>
+</div>
+<div id="outline-container-典型的なワークフロー" class="outline-2">
+<h2 id="典型的なワークフロー">8. 典型的なワークフロー</h2>
+<div class="outline-text-2" id="text-典型的なワークフロー">
+</div>
+<div id="outline-container-手元の地図を検定する" class="outline-3">
+<h3 id="手元の地図を検定する">8.1 手元の地図を検定する</h3>
+<div class="outline-text-3" id="text-手元の地図を検定する">
+<ol class="org-ol">
+<li>サイズを地図に合わせる（例：8×8）</li>
+<li>隣接（ルーク／クイーン）と境界（固定／トーラス）を決める</li>
+<li>多色モードにして色を追加し、地図を塗る（または消しゴムで外部を空にする）</li>
+<li>判定バナーとサマリーカードを確認</li>
+<li>気になる色・ペアがあれば、 <b>色ごとの表</b> と <b>ジョイン行列（Z 表示）</b> を見る</li>
+<li>主要な統計量で <b>モンテカルロ</b> を実行し、p を確認</li>
+<li>隣接定義を変えても結論が変わらないか確認（感度分析）</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-有意の意味を体感する" class="outline-3">
+<h3 id="有意の意味を体感する">8.2 「有意」の意味を体感する</h3>
+<div class="outline-text-3" id="text-有意の意味を体感する">
+<ol class="org-ol">
+<li><b>クラスタ</b> プリセット → Z ≈ +9.4、p &lt; 0.001</li>
+<li>1 マスずつ色を変えて崩していく → Z が下がる</li>
+<li>|Z| &lt; 1.96 になった地点で「ランダムの範囲」に変わる</li>
+<li><b>ランダム</b> プリセットを何度も押す → 大半は「ランダムの範囲」に収まる</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-色数と期待値の関係を確かめる" class="outline-3">
+<h3 id="色数と期待値の関係を確かめる">8.3 色数と期待値の関係を確かめる</h3>
+<div class="outline-text-3" id="text-色数と期待値の関係を確かめる">
+<ol class="org-ol">
+<li>2 色でランダム → 同色ジョインの期待値は約 50%</li>
+<li>6 色・20 色でランダム → 期待値が大きく下がる</li>
+<li>「色が増えるほど、たまたま隣が同じ色になりにくい」ことを確認</li>
+</ol>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-学習シナリオ期待される結果つき" class="outline-2">
+<h2 id="学習シナリオ期待される結果つき">9. 学習シナリオ（期待される結果つき）</h2>
+<div class="outline-text-2" id="text-学習シナリオ期待される結果つき">
+<p>
+すべて <b>8×8・ルーク・固定境界・置換モデル・2 色（32/32）</b> での値です。
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">シナリオ</th>
+<th scope="col" class="org-right">L</th>
+<th scope="col" class="org-right">同色</th>
+<th scope="col" class="org-right">期待</th>
+<th scope="col" class="org-left">Z</th>
+<th scope="col" class="org-left">p</th>
+<th scope="col" class="org-left">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>クラスタ</b> （左半分）</td>
+<td class="org-right">112</td>
+<td class="org-right">104</td>
+<td class="org-right">55.11</td>
+<td class="org-left"><b>+9.37</b></td>
+<td class="org-left">&lt; 0.001</td>
+<td class="org-left">正の自己相関</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>チェッカー</b></td>
+<td class="org-right">112</td>
+<td class="org-right">0</td>
+<td class="org-right">55.11</td>
+<td class="org-left"><b>−10.57</b></td>
+<td class="org-left">&lt; 0.001</td>
+<td class="org-left">負の自己相関</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>縞模様</b> （横）</td>
+<td class="org-right">112</td>
+<td class="org-right">56</td>
+<td class="org-right">55.11</td>
+<td class="org-left"><b>+0.17</b></td>
+<td class="org-left">0.865</td>
+<td class="org-left">ランダムの範囲</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>クラスタ</b> （クイーン）</td>
+<td class="org-right">210</td>
+<td class="org-right">188</td>
+<td class="org-right">103.33</td>
+<td class="org-left"><b>+12.25</b></td>
+<td class="org-left">&lt; 0.001</td>
+<td class="org-left">正の自己相関</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b>縞模様が「ランダム」になるのはなぜ？</b> 横方向はすべて同色（固まっている）、縦方向はすべて異色（散らばっている）で、 合計すると打ち消し合って期待値並みになります。 <b>全体の合計だけでは構造を見落とす</b> 好例です。 この場合は「同色をハイライト」と「異色をハイライト」を両方オンにして、縦横で線の種類が 分かれることを確認してください（方向別の分析は本アプリの範囲外です）。
+</p>
+
+<hr />
+</div>
+</div>
+<div id="outline-container-計算の規約と既知の挙動" class="outline-2">
+<h2 id="計算の規約と既知の挙動">10. 計算の規約と既知の挙動</h2>
+<div class="outline-text-2" id="text-計算の規約と既知の挙動">
+</div>
+<div id="outline-container-統計量の定義" class="outline-3">
+<h3 id="統計量の定義">10.1 統計量の定義</h3>
+<div class="outline-text-3" id="text-統計量の定義">
+<ul class="org-ul">
+<li>\(J_{rr}\)：両端が同じ色 \(r\) のエッジ数（ <b>各エッジを 1 回だけ</b> 数える）</li>
+<li>\(J_{rs}\)（\(r<s\)）：両端が色 \(r\) と \(s\) のエッジ数</li>
+<li>\(L = \sum_r J_{rr} + \sum_{r<s} J_{rs}\)（全ジョイン数）</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-期待値分散" class="outline-3">
+<h3 id="期待値分散">10.2 期待値・分散</h3>
+<div class="outline-text-3" id="text-期待値分散">
+<ul class="org-ul">
+<li><b>置換モデル</b> ：下降階乗を用いる有限母集団の式。互いに素なエッジ対も独立でないため補正項を含みます。</li>
+<li><b>自由モデル</b> ：\(\pi_r\) に <b>観測された構成比</b> を用います。</li>
+<li>分散が 0（例：1 色だけ、各色 1 セル）のときは Z・p を <code>—</code> と表示し、検定しません。</li>
+<li>理論式の詳細は <code>reports/detailed_report.md</code> を参照。 <b>全配置列挙による検証済み</b> です。</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-既知の挙動仕様" class="outline-3">
+<h3 id="既知の挙動仕様">10.3 既知の挙動（仕様）</h3>
+<div class="outline-text-3" id="text-既知の挙動仕様">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">挙動</th>
+<th scope="col" class="org-left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">サイズ変更</td>
+<td class="org-left">既存の模様は左上に保持、増えた領域は空セル</td>
+</tr>
+
+<tr>
+<td class="org-left">2色モードへ切替</td>
+<td class="org-left">3 色目以降は白に統合（確認あり）</td>
+</tr>
+
+<tr>
+<td class="org-left">色の削除</td>
+<td class="org-left">その色のセルは空になる（確認あり）</td>
+</tr>
+
+<tr>
+<td class="org-left">空セル</td>
+<td class="org-left">接するジョインは数えない（穴あき地図に対応）</td>
+</tr>
+
+<tr>
+<td class="org-left">盤面編集</td>
+<td class="org-left">モンテカルロ結果はクリア</td>
+</tr>
+
+<tr>
+<td class="org-left">状態の保存</td>
+<td class="org-left">なし（再読み込みで初期状態）</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-制約" class="outline-3">
+<h3 id="制約">10.4 制約</h3>
+<div class="outline-text-3" id="text-制約">
+<ul class="org-ul">
+<li>p 値は <b>漸近正規近似</b> （MC を併用してください）。期待値が小さい色では近似が甘くなります。</li>
+<li><b>多重比較</b> の補正は行いません。色が多い場合、20 色なら 190 ペアを個別に見ることになります。 まず同色合計で全体を判定し、個別は参考程度に読むのが安全です。</li>
+<li>方向性（異方性）の分析、局所統計量（ホットスポット）、距離減衰重みは <b>未対応</b> です。</li>
+<li>有意性は因果や機序の証明ではありません。</li>
+</ul>
+
+<hr />
+</div>
+</div>
+</div>
+<div id="outline-container-faqトラブルシューティング" class="outline-2">
+<h2 id="faqトラブルシューティング">11. FAQ・トラブルシューティング</h2>
+<div class="outline-text-2" id="text-faqトラブルシューティング">
+<p>
+<b>Q. 判定が「判定できません」になる</b> A. 色が 1 色だけ、または各色のセルが 1 個以下だと分散が 0 になります。2 色以上・各色 2 セル以上にしてください。
+</p>
+
+<p>
+<b>Q. 塗っても色が変わらない</b> A. ①「消しゴム」ツールが選ばれていないか、②2 色モードで 3 色目を選んでいないか、を確認してください。 2 色モードでは白黒の 2 色しか使えません。
+</p>
+
+<p>
+<b>Q. 数字が更新されない</b> A. 空セルばかりの領域を編集していないか確認してください。空セルは解析対象外です。
+</p>
+
+<p>
+<b>Q. サイズを大きくしたら模様が消えた</b> A. 消えてはいません。既存の模様は左上に残り、増えた部分が空セルになっています。 全マスを塗るにはプリセットを使うか、残りを塗ってください。
+</p>
+
+<p>
+<b>Q. モンテカルロの結果が消えた</b> A. 盤面や設定を変更すると結果はクリアされます（誤解を避けるため）。もう一度実行してください。
+</p>
+
+<p>
+<b>Q. 同じ設定なのに結果が毎回違う（ランダムプリセット）</b> A. ランダム配置そのものが毎回変わるためです。モンテカルロはシード固定なので、同じ盤面なら同じ結果になります。
+</p>
+
+<p>
+<b>Q. 20 色にしたい</b> A. 「モード」を <b>多色</b> にして「 <b>20色にする</b> 」を押してください。以降「＋ 色を追加」で 1 色ずつ増やせます。
+</p>
+
+<p>
+<b>Q. ジョイン行列が大きすぎて見づらい</b> A. 行列内はスクロールできます。見出しは固定されます。色数を減らすか、 <code>件数</code> ／ <code>Z</code> を切り替えてください。
+</p>
+
+<p>
+<b>Q. 解説のポップアップが出ない</b> A. マウスを少し止めてみてください（約 0.13 秒で表示されます）。タッチ操作では表示されません。 また、 <code>Esc</code> を押した直後や、画面の端に近すぎる場合は位置が調整されます。
+</p>
+
+<p>
+<b>Q. スマートフォンで使える？</b> A. タッチ操作に対応しています（ドラッグ塗り可）。ただし 20×20 は表示が小さくなるため、PC を推奨します。
+</p>
+
+<p>
+<b>Q. 結果を保存したい</b> A. 現状は保存機能がありません。スクリーンショットを撮るか、設定（サイズ・隣接・境界・色数）を記録してください。
+</p>
+
+<hr />
+</div>
+</div>
+<div id="outline-container-記号と用語" class="outline-2">
+<h2 id="記号と用語">12. 記号と用語</h2>
+<div class="outline-text-2" id="text-記号と用語">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">記号・用語</th>
+<th scope="col" class="org-left">意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>ジョイン</b></td>
+<td class="org-left">隣接する 2 セルの組</td>
+</tr>
+
+<tr>
+<td class="org-left">\(L\)</td>
+<td class="org-left">ジョイン総数（＝隣接ペアの総数）</td>
+</tr>
+
+<tr>
+<td class="org-left">\(J_{rr}\)</td>
+<td class="org-left">同色ジョイン（色 \(r\) どうしの隣接数）</td>
+</tr>
+
+<tr>
+<td class="org-left">\(J_{rs}\)</td>
+<td class="org-left">異色ジョイン（色 \(r\) と \(s\) の隣接数）</td>
+</tr>
+
+<tr>
+<td class="org-left">\(k_i\)</td>
+<td class="org-left">セル \(i\) の次数（隣接しているセル数）</td>
+</tr>
+
+<tr>
+<td class="org-left">\(A_1, A_2\)</td>
+<td class="org-left">頂点を共有するエッジ対の数／互いに素なエッジ対の数</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>期待値</b></td>
+<td class="org-left">ランダム配置のときに期待される値</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>分散</b></td>
+<td class="org-left">帰無モデル下のばらつき</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Z スコア</b></td>
+<td class="org-left">（観測 − 期待）/ 標準偏差。±1.96 が 5% 水準の目安</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>p 値</b></td>
+<td class="org-left">ランダムだったときに観測以上に極端な値が出る確率</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>効果量</b></td>
+<td class="org-left">観測 ÷ 期待。1 から離れるほど差が大きい</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>ルーク／クイーン</b></td>
+<td class="org-left">上下左右／斜めも含む隣接の定義</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>トーラス</b></td>
+<td class="org-left">上下左右がつながった境界条件</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>non-free / free</b></td>
+<td class="org-left">セル数を固定する／各セル独立とする帰無モデル</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>置換検定</b></td>
+<td class="org-left">ラベルを並べ替えて帰無分布を作る検定</td>
+</tr>
+</tbody>
+</table>
+
+<hr />
+</div>
+<div id="outline-container-参考" class="outline-3">
+<h3 id="参考">参考</h3>
+<div class="outline-text-3" id="text-参考">
+<ul class="org-ul">
+<li>理論と導出： <code>reports/detailed_report.md</code></li>
+<li>やさしい解説： <code>reports/beginner_guide.md</code></li>
+<li>プロジェクト概要： <code>README.md</code></li>
+<li>仕様： <code>SPECIFICATION.md</code></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: sakanacode</p>
+<p class="date">Created: 2026-12-10 Thu 11:59</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>

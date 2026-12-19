@@ -137,9 +137,15 @@ A_1=\sum_i\binom{k_i}{2},\qquad A_2=\binom{L}{2}-A_1
 統計量:
 
 \[
-J_{rr}=\tfrac12\sum_i\sum_j w_{ij}I_{ir}I_{jr},\qquad
-J_{rs}=\sum_i\sum_j w_{ij}I_{ir}I_{js}\ (r<s),\qquad
-L=\sum_r J_{rr}+\sum_{r<s}J_{rs}
+J_{rr}=\tfrac12\sum_i\sum_j w_{ij}I_{ir}I_{jr},
+\]
+
+\[
+J_{rs}=\sum_i\sum_j w_{ij}I_{ir}I_{js}\ (r < s),
+\]
+
+\[
+L=\sum_r J_{rr}+\sum_{r < s}J_{rs}
 \]
 
 分散の一般形（\(\mu\)＝1 エッジが条件を満たす確率、\(p_\parallel,p_\perp\)＝共有／独立なエッジ対の同時確率）:
